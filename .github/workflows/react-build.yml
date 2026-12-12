@@ -1,4 +1,4 @@
-name: React build check
+name: React build and Cloudflare preview deploy
 
 on:
   push:
@@ -16,3 +16,21 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+
+  deploy-preview:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+      - name: Deploy React preview to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
