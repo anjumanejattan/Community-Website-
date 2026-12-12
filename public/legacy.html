@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anjuman-e-Falah-o-Behbood-e-Jattan Karachi | Regd # 3324</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS Client v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- html2canvas for Certificate PNG Download -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        urdu: ['"Noto Nastaliq Urdu"', 'serif'],
+                    },
+                    colors: {
+                        heritage: {
+                            950: '#022c22',
+                            900: '#064e3b',
+                            800: '#065f46',
+                            700: '#047857',
+                            600: '#059669',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .islamic-pattern {
+            background-color: #043927;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 255, 255, 0.06) 1px, #043927 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 32s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        .certificate-border {
+            background: linear-gradient(135deg, #fffdf7 0%, #fef9ec 100%);
+            border: 12px solid #064e3b;
+            box-shadow: inset 0 0 0 3px #d97706, inset 0 0 0 7px #064e3b, inset 0 0 0 9px #f59e0b;
+        }
+        @media print {
+            body * { visibility: hidden !important; }
+            #printable-certificate-area, #printable-certificate-area * { visibility: visible !important; }
+            #printable-certificate-area {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 font-sans antialiased selection:bg-heritage-800 selection:text-white">
+
+    <!-- Top Live Status & Breaking News Ticker -->
+    <div class="bg-heritage-950 text-amber-100 border-b border-amber-500/30 text-xs">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="db-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="db-status-text" class="font-semibold tracking-wide text-amber-300">Connecting to Supabase Cloud...</span>
+                <span class="hidden md:inline text-emerald-400/60">|</span>
+                <span id="topbar-reg-no" class="hidden md:inline font-bold text-white">Regd # 3324</span>
+            </div>
+            <div class="w-full sm:w-2/3 overflow-hidden relative">
+                <div id="ticker-track" class="animate-marquee gap-8 text-amber-100/90 font-medium">
+                    <span>Welcome to Anjuman-e-Falah-o-Behbood-e-Jattan Karachi (Regd # 3324) — Serving Community &amp; Humanity Across Karachi.</span>
+                    <span>•</span>
+                    <span>Apply Online for Official Unit-Verified Membership &amp; Download Your Digital Certificate via WhatsApp.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Emblem -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-heritage-900 to-heritage-700 border-2 border-gold-500 flex items-center justify-center text-gold-300 shadow-md group-hover:scale-105 transition">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span id="nav-org-name" class="block font-serif font-bold text-heritage-900 text-sm sm:text-base lg:text-lg leading-tight">Anjuman-e-Falah-o-Behbood-e-Jattan</span>
+                        <span id="nav-reg-no" class="block text-xs font-bold text-gold-700 tracking-wider uppercase">Karachi • Regd # 3324</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-700">
+                    <a href="#about-mission" class="hover:text-heritage-700 transition">About &amp; Mission</a>
+                    <a id="nav-units-link" href="#units-section" class="hover:text-heritage-700 transition">Karachi Units</a>
+                    <a href="#leadership" class="hover:text-heritage-700 transition">Leadership</a>
+                    <a href="#projects" class="hover:text-heritage-700 transition">Projects</a>
+                    <a href="#activities" class="hover:text-heritage-700 transition">Activities</a>
+                    <a href="#news-section" class="hover:text-heritage-700 transition">News</a>
+                    <a href="#membership-section" class="px-3.5 py-2 rounded-xl bg-heritage-900 text-white hover:bg-heritage-800 transition shadow-sm">Apply Membership</a>
+                    <button onclick="openCertificateModal()" class="px-3.5 py-2 rounded-xl bg-gold-100 text-gold-800 border border-gold-300 hover:bg-gold-200 transition cursor-pointer">
+                        Certificate Portal
+                    </button>
+                    <button onclick="openAdminPortal()" id="nav-admin-btn" class="px-3.5 py-2 rounded-xl bg-slate-900 text-amber-300 hover:bg-slate-800 transition flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        <span id="nav-admin-label">Admin Portal</span>
+                    </button>
+                </nav>
+
+                <!-- Mobile Action & Hamburger -->
+                <div class="flex xl:hidden items-center gap-2">
+                    <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-gold-100 text-gold-800 text-xs font-bold border border-gold-300">Certificate</button>
+                    <button onclick="openAdminPortal()" class="px-3 py-2 rounded-xl bg-slate-900 text-amber-300 text-xs font-bold">Admin</button>
+                    <button onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-slate-700 hover:bg-stone-100" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-stone-200 px-4 py-4 space-y-2 shadow-lg">
+            <a href="#about-mission" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">About &amp; Mission</a>
+            <a id="mobile-units-link" href="#units-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Karachi Units</a>
+            <a href="#leadership" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Leadership</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Projects</a>
+            <a href="#activities" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Activities</a>
+            <a href="#news-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">News &amp; Circulars</a>
+            <a href="#membership-section" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-xl font-bold text-center bg-heritage-900 text-white">Apply for Membership</a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="islamic-pattern text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span id="hero-reg-badge">Government Registered Welfare Body • Regd # 3324</span>
+                    </div>
+                    <h1 id="hero-org-title" class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                        Anjuman-e-Falah-o-Behbood-e-Jattan Karachi
+                    </h1>
+                    <p id="hero-urdu-tagline" dir="rtl" class="font-urdu text-2xl sm:text-3xl text-amber-300 leading-loose">
+                        انجمن فلاح و بہبودِ جٹاں کراچی — رجسٹرڈ نمبر 3324
+                    </p>
+                    <p id="hero-subtitle" class="text-emerald-100/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Uniting Jatt families across Karachi under one dignified banner of brotherhood, education, healthcare, social welfare, and cultural heritage.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#membership-section" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 text-heritage-950 font-extrabold text-sm sm:text-base shadow-lg hover:from-gold-400 hover:to-gold-500 transition">
+                            Apply for Official Membership
+                        </a>
+                        <button onclick="openCertificateModal()" class="px-6 py-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/25 text-white font-bold text-sm sm:text-base hover:bg-white/20 transition cursor-pointer">
+                            Verify / Download Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Stats Card -->
+                <div class="lg:col-span-4">
+                    <div class="bg-heritage-950/80 backdrop-blur-md border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex items-center justify-between border-b border-emerald-800 pb-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-amber-400 font-bold">Karachi Network</p>
+                                <h2 class="font-serif text-xl font-bold text-white">Live Community Registry</h2>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-emerald-900 text-emerald-300 text-xs font-bold border border-emerald-700">Verified</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-heritage-900/70 rounded-2xl p-4 border border-emerald-800">
+                                <p id="stat-units-count" class="text-3xl font-extrabold text-amber-400">0</p>
+                                <p class="text-xs text-emerald-200 mt-1 font-medium">Karachi Units</p>
+                            </div>
+                            <div class="bg-heritage-900/70 rounded-2xl p-4 border border-emerald-800">
+                                <p id="stat-members-count" class="text-3xl font-extrabold text-white">0</p>
+                                <p class="text-xs text-emerald-200 mt-1 font-medium">Membership records protected</p>
+                            </div>
+                            <div class="bg-heritage-900/70 rounded-2xl p-4 border border-emerald-800">
+                                <p id="stat-projects-count" class="text-3xl font-extrabold text-emerald-300">0</p>
+                                <p class="text-xs text-emerald-200 mt-1 font-medium">Welfare Projects</p>
+                            </div>
+                            <div class="bg-heritage-900/70 rounded-2xl p-4 border border-emerald-800">
+                                <p class="text-3xl font-extrabold text-amber-300">3324</p>
+                                <p class="text-xs text-emerald-200 mt-1 font-medium">Regd. Charter</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-emerald-200/80 leading-relaxed">
+                            All memberships undergo two-reference unit verification by our Central Executive Committee before digital certificate issuance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Our Mission Section -->
+    <section id="about-mission" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-700 bg-gold-100 px-3.5 py-1.5 rounded-full">Identity &amp; Purpose</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-950 mt-3">About Us &amp; Our Mission</h2>
+            <div class="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-stone-200/80 hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-2xl bg-heritage-900 text-amber-400 flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-heritage-900 mb-3">Who We Are</h3>
+                <p id="about-text-display" class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    Anjuman-e-Falah-o-Behbood-e-Jattan Karachi (Regd # 3324) is a non-political, registered community welfare organization dedicated to uniting Jatt families living across all towns and districts of Karachi.
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-br from-heritage-900 to-heritage-950 text-white rounded-3xl p-8 shadow-md border border-amber-500/30">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 border border-amber-400/40 flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-amber-300 mb-3">Our Core Mission</h3>
+                <p id="mission-text-display" class="text-emerald-100/90 leading-relaxed text-sm sm:text-base">
+                    To promote brotherhood, provide educational scholarships to deserving students, arrange medical relief camps, support families in times of need, and preserve our noble heritage in Karachi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Karachi Organizational Units Directory (Controlled by site_settings.show_units_section) -->
+    <section id="units-section" class="py-16 lg:py-24 bg-stone-100 border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-heritage-800 bg-emerald-100 px-3.5 py-1.5 rounded-full">Organizational Structure</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-950 mt-3">Karachi Organizational Units</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">Find your neighborhood unit in Karachi, connect with Unit Office Bearers, or apply directly under your local unit.</p>
+                </div>
+                <div class="w-full md:w-80">
+                    <input type="text" id="public-unit-search" oninput="renderPublicUnits()" placeholder="Search unit, area, or in-charge..." class="w-full px-4 py-3 rounded-2xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                </div>
+            </div>
+
+            <div id="public-units-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated from Supabase `units` -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership / Central Cabinet Section -->
+    <section id="leadership" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-700 bg-gold-100 px-3.5 py-1.5 rounded-full">Executive Leadership</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-950 mt-3">Introduction of Leadership</h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">Dedicated office bearers serving Anjuman-e-Falah-o-Behbood-e-Jattan Karachi (Regd # 3324).</p>
+        </div>
+
+        <div id="public-leadership-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+            <!-- Populated from Supabase `leadership` -->
+        </div>
+    </section>
+
+    <!-- Welfare Projects & Initiatives Section -->
+    <section id="projects" class="py-16 lg:py-24 bg-heritage-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300 bg-amber-500/20 px-3.5 py-1.5 rounded-full">Community Welfare</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3">Projects &amp; Welfare Initiatives</h2>
+                    <p class="text-emerald-200/80 mt-2 max-w-2xl text-sm sm:text-base">Ongoing education, healthcare, matrimonial, and emergency relief programs across Karachi.</p>
+                </div>
+                <div id="project-filter-bar" class="flex flex-wrap gap-2">
+                    <button onclick="filterPublicProjects('All')" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-heritage-950 cursor-pointer">All</button>
+                    <button onclick="filterPublicProjects('Education')" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer">Education</button>
+                    <button onclick="filterPublicProjects('Healthcare')" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer">Healthcare</button>
+                    <button onclick="filterPublicProjects('Welfare')" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer">Welfare</button>
+                </div>
+            </div>
+
+            <div id="public-projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated from Supabase `projects` -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Activities & Multi-Photo Gallery -->
+    <section id="activities" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-heritage-800 bg-emerald-100 px-3.5 py-1.5 rounded-full">Events &amp; Gatherings</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-950 mt-3">Activities &amp; Photo Gallery</h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">Highlights from Karachi unit conventions, medical camps, scholarship distributions, and cultural gatherings.</p>
+        </div>
+
+        <div id="public-activities-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Populated from Supabase `activities` -->
+        </div>
+    </section>
+
+    <!-- News & Circulars Section -->
+    <section id="news-section" class="py-16 lg:py-20 bg-stone-100 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-gold-700 bg-gold-100 px-3.5 py-1.5 rounded-full">Latest Updates</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-heritage-950 mt-3">News &amp; Official Announcements</h2>
+            </div>
+            <div id="public-news-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated from Supabase `news` -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Official Membership Registration Form -->
+    <section id="membership-section" class="py-16 lg:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-heritage-950 via-heritage-900 to-heritage-800 text-white p-8 sm:p-10 border-b-4 border-gold-500">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">Official Registration Form</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Membership Application</h2>
+                        <p class="text-emerald-100/85 text-sm mt-1">Anjuman-e-Falah-o-Behbood-e-Jattan Karachi (Regd # 3324)</p>
+                    </div>
+                    <div id="preferred-unit-badge" class="hidden bg-amber-500 text-heritage-950 px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow">
+                        Selected Unit: <span id="preferred-unit-name"></span>
+                        <button type="button" onclick="clearPreferredUnit()" class="ml-2 underline cursor-pointer">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submission Confirmation Receipt -->
+            <div id="membership-receipt-box" class="hidden p-8 sm:p-10 bg-emerald-50 border-b border-emerald-200">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <h3 class="font-serif text-2xl font-bold text-heritage-950">Membership Request Submitted Successfully!</h3>
+                        <p class="text-sm text-slate-700">Your application has been recorded in our central database for verification. Once our Admin verifies your references and assigns your official Karachi Unit, you will receive your certificate download link on WhatsApp.</p>
+                        <div class="inline-block bg-white px-5 py-3 rounded-2xl border border-emerald-300 shadow-sm mt-2">
+                            <span class="text-xs text-slate-500 uppercase font-bold block">Application Tracking ID</span>
+                            <span id="receipt-tracking-id" class="text-xl font-extrabold text-heritage-900 tracking-wider">AFBJ-2026-0000</span>
+                        </div>
+                        <div class="pt-3">
+                            <button type="button" onclick="resetMembershipForm()" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold hover:bg-heritage-800 cursor-pointer">Submit Another Application</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="membership-form" onsubmit="submitMembershipForm(event)" class="p-6 sm:p-10 space-y-8">
+                <!-- Section 1: Personal Particulars -->
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-heritage-900 border-b border-stone-200 pb-2 mb-5 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-heritage-900 text-amber-300 text-xs flex items-center justify-center font-sans">1</span>
+                        Personal Particulars
+                    </h3>
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Full Name *</label>
+                            <input type="text" id="f-full-name" required placeholder="e.g., Chaudhry Muhammad Usman" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Father's Name *</label>
+                            <input type="text" id="f-father-name" required placeholder="e.g., Haji Muhammad Akram" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Sub Cast (Gotra) *</label>
+                            <input type="text" id="f-sub-cast" required placeholder="e.g., Bajwa, Cheema, Virk, Gill, Sandhu, Randhawa" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">CNIC No. *</label>
+                            <input type="text" id="f-cnic" required maxlength="15" oninput="formatCNICInput(this)" placeholder="42201-1234567-1" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">WhatsApp / Mobile Number (For Certificate Link Delivery) *</label>
+                            <input type="tel" id="f-phone" required placeholder="0300-1234567" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Present Address in Karachi -->
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-heritage-900 border-b border-stone-200 pb-2 mb-5 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-heritage-900 text-amber-300 text-xs flex items-center justify-center font-sans">2</span>
+                        Present Address (Karachi Residence)
+                    </h3>
+                    <div class="grid sm:grid-cols-3 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">House # / Flat # *</label>
+                            <input type="text" id="f-house-no" required placeholder="House # B-42" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Street / Neighborhood *</label>
+                            <input type="text" id="f-street" required placeholder="Street 5, Block 3, Shah Faisal Colony" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Town &amp; City *</label>
+                            <input type="text" id="f-town-city" required value="Karachi" placeholder="Shah Faisal Town, Karachi" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Native Address -->
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-heritage-900 border-b border-stone-200 pb-2 mb-5 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-heritage-900 text-amber-300 text-xs flex items-center justify-center font-sans">3</span>
+                        Native Address (Ancestral Origin)
+                    </h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Village / Chak *</label>
+                            <input type="text" id="f-native-village" required placeholder="Chak No. 45 / Kotli" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Tehsil *</label>
+                            <input type="text" id="f-native-tehsil" required placeholder="Daska / Wazirabad" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">District *</label>
+                            <input type="text" id="f-native-district" required placeholder="Sialkot / Gujranwala" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Province *</label>
+                            <select id="f-native-province" required class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                                <option value="Punjab">Punjab</option>
+                                <option value="Sindh">Sindh</option>
+                                <option value="Khyber Pakhtunkhwa">Khyber Pakhtunkhwa</option>
+                                <option value="Balochistan">Balochistan</option>
+                                <option value="Azad Jammu & Kashmir">Azad Jammu &amp; Kashmir</option>
+                                <option value="Gilgit-Baltistan">Gilgit-Baltistan</option>
+                                <option value="Islamabad Capital Territory">Islamabad (ICT)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Two Community References (Mandatory) -->
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-heritage-900 border-b border-stone-200 pb-2 mb-5 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-heritage-900 text-amber-300 text-xs flex items-center justify-center font-sans">4</span>
+                        Community References (Two Unit References Required)
+                    </h3>
+                    <datalist id="units-datalist"></datalist>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-heritage-800">Reference 1 *</p>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Full Name *</label>
+                                <input type="text" id="f-ref1-name" required placeholder="Reference 1 Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Belong to Unit *</label>
+                                <input type="text" id="f-ref1-unit" list="units-datalist" required placeholder="Select or type Karachi Unit..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                            </div>
+                        </div>
+
+                        <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-4">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-heritage-800">Reference 2 *</p>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Full Name *</label>
+                                <input type="text" id="f-ref2-name" required placeholder="Reference 2 Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Belong to Unit *</label>
+                                <input type="text" id="f-ref2-unit" list="units-datalist" required placeholder="Select or type Karachi Unit..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" id="submit-membership-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-heritage-900 to-heritage-700 text-white font-extrabold text-base shadow-lg hover:from-heritage-800 hover:to-heritage-600 transition cursor-pointer">
+                        Submit Membership Request for Verification
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact & Secretariat Footer -->
+    <footer class="bg-heritage-950 text-emerald-100 border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid md:grid-cols-3 gap-10">
+            <div class="space-y-3">
+                <h3 id="footer-org-name" class="font-serif text-xl font-bold text-white">Anjuman-e-Falah-o-Behbood-e-Jattan Karachi</h3>
+                <p id="footer-reg-no" class="text-amber-400 font-bold text-sm">Government Registered • Regd # 3324</p>
+                <p class="text-xs text-emerald-200/80 leading-relaxed">Serving Jatt families across Karachi with unity, education, healthcare, and social welfare.</p>
+            </div>
+            <div class="space-y-2 text-sm">
+                <h4 class="font-bold text-amber-300 uppercase tracking-wider text-xs mb-3">Central Secretariat</h4>
+                <p id="footer-address">Main Shahrah-e-Faisal / Shah Faisal Colony, Karachi</p>
+                <p>Phone: <span id="footer-phone" class="font-semibold text-white">0300-8213324</span></p>
+                <p>WhatsApp: <span id="footer-whatsapp" class="font-semibold text-amber-300">0300-8213324</span></p>
+                <p>Email: <span id="footer-email">info@anjumanjattankarachi.org</span></p>
+                <p>Hours: <span id="footer-hours">Mon - Sat: 5:00 PM - 9:00 PM</span></p>
+            </div>
+            <div class="space-y-3 text-sm">
+                <h4 class="font-bold text-amber-300 uppercase tracking-wider text-xs mb-3">Quick Portals</h4>
+                <div class="flex flex-col space-y-2">
+                    <a href="#membership-section" class="hover:text-amber-300 transition">Apply for Membership</a>
+                    <button onclick="openCertificateModal()" class="text-left hover:text-amber-300 transition cursor-pointer">Download Approved Certificate</button>
+                    <button onclick="openAdminPortal()" class="text-left hover:text-amber-300 transition cursor-pointer">Secretariat Admin Login</button>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-emerald-900 py-5 text-center text-xs text-emerald-300/70">
+            &copy; 2026 <span id="footer-copy-org">Anjuman-e-Falah-o-Behbood-e-Jattan Karachi</span> (Regd # 3324). All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: DIGITAL CERTIFICATE LOOKUP & DOWNLOAD PORTAL                 -->
+    <!-- ===================================================================== -->
+    <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overflow-y-auto p-4">
+        <div class="max-w-4xl mx-auto my-6 bg-white rounded-3xl shadow-2xl overflow-hidden border border-stone-200">
+            <div class="bg-heritage-950 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-amber-300">Official Digital Membership Certificate</h3>
+                    <p class="text-xs text-emerald-200">Verify &amp; Download Certificate — Regd # 3324</p>
+                </div>
+                <button onclick="closeCertificateModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">&times;</button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- Search Bar -->
+                <form onsubmit="searchCertificate(event)" class="grid sm:grid-cols-[1fr_1fr_auto] gap-3">
+                    <input type="text" id="cert-search-input" required placeholder="Membership No. (MEM-3324-001)" class="min-w-0 px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700" autocomplete="off">
+                    <input type="text" id="cert-cnic-input" required maxlength="15" placeholder="CNIC (42201-xxxxxxx-x)" oninput="formatCNICInput(this)" class="min-w-0 px-4 py-3 rounded-xl border border-stone-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-heritage-700" autocomplete="off">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-heritage-900 text-white font-bold text-sm hover:bg-heritage-800 cursor-pointer">Verify</button>
+                </form>
+                <p class="text-xs text-slate-500">For privacy, both your official membership number and CNIC are required. Your CNIC is checked securely and is not displayed on the certificate.</p>
+
+                <div id="cert-search-status" class="hidden text-sm p-4 rounded-2xl"></div>
+
+                <!-- Certificate Display -->
+                <div id="cert-display-wrapper" class="hidden space-y-5">
+                    <div class="flex flex-wrap justify-end gap-3">
+                        <button onclick="downloadCertificatePNG()" class="px-5 py-2.5 rounded-xl bg-heritage-800 text-white text-xs sm:text-sm font-bold hover:bg-heritage-700 flex items-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Download Certificate (PNG)
+                        </button>
+                        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-gold-500 text-heritage-950 text-xs sm:text-sm font-extrabold hover:bg-gold-400 cursor-pointer">
+                            Print / Save PDF
+                        </button>
+                    </div>
+
+                    <div id="printable-certificate-area" class="certificate-border p-6 sm:p-10 rounded-xl text-center relative">
+                        <div class="border-b-2 border-gold-500/60 pb-5 mb-6">
+                            <p dir="rtl" class="font-urdu text-xl text-heritage-900 font-bold mb-1">انجمن فلاح و بہبودِ جٹاں کراچی</p>
+                            <h2 id="cert-org-name" class="font-serif text-2xl sm:text-3xl font-extrabold text-heritage-950 uppercase tracking-wide">Anjuman-e-Falah-o-Behbood-e-Jattan Karachi</h2>
+                            <p id="cert-reg-no" class="text-xs sm:text-sm font-bold text-gold-700 tracking-widest uppercase mt-1">Government Registered Social Welfare Organization • Regd # 3324</p>
+                        </div>
+
+                        <div class="inline-block px-6 py-1.5 rounded-full bg-heritage-900 text-amber-300 font-serif font-bold text-sm sm:text-base tracking-widest uppercase mb-6">
+                            Certificate of Official Membership
+                        </div>
+
+                        <p class="text-slate-600 text-sm italic">This is to certify that</p>
+                        <h3 id="cert-member-name" class="font-serif text-2xl sm:text-4xl font-extrabold text-heritage-950 my-2">Member Name</h3>
+                        <p class="text-slate-700 text-sm sm:text-base">
+                            Son of <strong id="cert-father-name" class="text-heritage-900">Father Name</strong> &bull; Sub-Cast: <strong id="cert-sub-cast" class="text-gold-800">Sub Cast</strong>
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 font-mono mt-1">CNIC: <span id="cert-cnic" class="font-bold text-slate-900">00000-0000000-0</span></p>
+
+                        <div class="my-6 max-w-2xl mx-auto bg-white/90 border border-amber-300 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                            <p>Has been duly verified and enrolled as a bonafide member of <strong>Anjuman-e-Falah-o-Behbood-e-Jattan Karachi (Regd # 3324)</strong> and is officially affiliated with:</p>
+                            <p class="text-base sm:text-lg font-extrabold text-heritage-900 pt-1" id="cert-assigned-unit">Assigned Karachi Unit</p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-300 text-xs items-end">
+                            <div class="text-left">
+                                <p class="text-slate-500">Membership No.</p>
+                                <p id="cert-member-no" class="font-mono font-extrabold text-heritage-900 text-sm">MEM-3324-001</p>
+                                <p class="text-slate-500 mt-1">Issue Date: <span id="cert-issue-date" class="font-semibold text-slate-800">12 Dec 2026</span></p>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 rounded-full border-4 border-double border-heritage-800 flex flex-col items-center justify-center text-heritage-900 font-bold text-[10px] leading-tight rotate-[-8deg] bg-amber-50/70">
+                                    <span>VERIFIED</span>
+                                    <span class="text-gold-700">REGD # 3324</span>
+                                    <span>KARACHI</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="border-b border-slate-400 w-36 ml-auto mb-1"></div>
+                                <p class="font-bold text-heritage-950">President / General Secretary</p>
+                                <p class="text-slate-500">Central Executive Cabinet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: SUPABASE ADMIN LOGIN MODAL                                   -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-stone-200">
+            <div class="bg-heritage-950 text-white p-6 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-amber-300">Secretariat Admin Login</h3>
+                    <p class="text-xs text-emerald-200">Authenticated via Supabase Cloud Security</p>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="p-2 rounded-xl bg-white/10 text-white cursor-pointer">&times;</button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div id="admin-login-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Admin Email</label>
+                    <input type="email" id="admin-email-input" required placeholder="admin@anjumanjattankarachi.org" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Password</label>
+                    <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-heritage-700">
+                </div>
+                <button type="submit" id="admin-login-submit-btn" class="w-full py-3.5 rounded-xl bg-heritage-900 text-white font-bold text-sm hover:bg-heritage-800 transition cursor-pointer">
+                    Sign In to Admin Portal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: FULL ADMIN CMS & MEMBERSHIP VERIFICATION PORTAL              -->
+    <!-- ===================================================================== -->
+    <div id="admin-portal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
+        <div class="max-w-7xl mx-auto min-h-screen bg-stone-50 shadow-2xl">
+            <!-- Admin Top Bar -->
+            <div class="bg-heritage-950 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-amber-500/30 sticky top-0 z-30">
+                <div>
+                    <h2 class="font-serif text-xl font-bold text-amber-300">Admin &amp; CMS Control Center</h2>
+                    <p class="text-xs text-emerald-200">Signed in as: <span id="admin-logged-email" class="font-bold text-white"></span></p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="exportDatabaseBackupJSON()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-amber-200 cursor-pointer">Export JSON Backup</button>
+                    <button onclick="closeAdminPortal()" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-xs font-bold text-white cursor-pointer">Back to Website</button>
+                    <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-bold text-white cursor-pointer">Sign Out</button>
+                </div>
+            </div>
+
+            <!-- 7 Admin Tabs Navigation -->
+            <div class="bg-white border-b border-stone-200 px-6 py-3 flex flex-wrap gap-2">
+                <button onclick="switchAdminTab('memberships')" data-tab="memberships" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-heritage-900 text-white cursor-pointer">1. Memberships &amp; Approvals</button>
+                <button onclick="switchAdminTab('units')" data-tab="units" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">2. Karachi Units</button>
+                <button onclick="switchAdminTab('news')" data-tab="news" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">3. News &amp; Ticker</button>
+                <button onclick="switchAdminTab('activities')" data-tab="activities" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">4. Activities &amp; Gallery</button>
+                <button onclick="switchAdminTab('leadership')" data-tab="leadership" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">5. Leadership &amp; Photos</button>
+                <button onclick="switchAdminTab('projects')" data-tab="projects" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">6. Projects &amp; Mission</button>
+                <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer">7. Contact &amp; Identity</button>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <!-- TAB 1: MEMBERSHIPS & APPROVALS -->
+                <div id="admin-tab-memberships" class="admin-tab-panel space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex gap-2">
+                            <button onclick="filterAdminMembers('pending')" class="mem-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-heritage-950 cursor-pointer">Pending (<span id="count-mem-pending">0</span>)</button>
+                            <button onclick="filterAdminMembers('approved')" class="mem-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-200 text-slate-700 cursor-pointer">Approved (<span id="count-mem-approved">0</span>)</button>
+                            <button onclick="filterAdminMembers('rejected')" class="mem-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-200 text-slate-700 cursor-pointer">Rejected (<span id="count-mem-rejected">0</span>)</button>
+                        </div>
+                        <input type="text" id="admin-member-search" oninput="renderAdminMembers()" placeholder="Search name, CNIC, or tracking ID..." class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs w-full sm:w-72">
+                    </div>
+
+                    <div id="admin-members-list" class="space-y-4">
+                        <!-- Populated from Supabase `memberships` -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: KARACHI UNITS MANAGEMENT -->
+                <div id="admin-tab-units" class="admin-tab-panel hidden space-y-8">
+                    <div class="bg-white p-5 rounded-2xl border border-stone-200 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-heritage-950 text-sm">Show Karachi Units Section on Public Website</h4>
+                            <p class="text-xs text-slate-500">Toggle public visibility of the organizational units directory.</p>
+                        </div>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="toggle-units-visibility" onchange="toggleUnitsSectionVisibility(this.checked)" class="w-5 h-5 accent-heritage-800">
+                            <span class="text-xs font-bold text-heritage-900">Visible</span>
+                        </label>
+                    </div>
+
+                    <form onsubmit="saveUnit(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+                        <h3 class="font-serif text-lg font-bold text-heritage-900">Add / Edit Karachi Unit</h3>
+                        <input type="hidden" id="u-id">
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <input type="text" id="u-code" required placeholder="Unit Code (e.g. UNIT-07)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="u-name" required placeholder="Unit Name (e.g. Unit 07 - Surjani Town)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="u-area" required placeholder="Areas Covered" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="u-incharge" required placeholder="Unit President / In-Charge" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="u-secretary" placeholder="General Secretary" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="u-phone" placeholder="Contact Phone / WhatsApp" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="u-office" placeholder="Unit Office / Meeting Point" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="number" id="u-sort" value="0" placeholder="Sort Order" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                        </div>
+                        <textarea id="u-desc" rows="2" placeholder="Unit description & meeting schedule..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                        <div class="flex gap-3">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Save Unit to Supabase</button>
+                            <button type="button" onclick="resetUnitForm()" class="px-4 py-2.5 rounded-xl bg-stone-200 text-slate-700 text-xs font-bold cursor-pointer">Clear</button>
+                        </div>
+                    </form>
+
+                    <div id="admin-units-list" class="grid md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- TAB 3: NEWS & TICKER -->
+                <div id="admin-tab-news" class="admin-tab-panel hidden space-y-6">
+                    <form onsubmit="saveNews(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+                        <h3 class="font-serif text-lg font-bold text-heritage-900">Publish News / Circular</h3>
+                        <input type="hidden" id="n-id">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" id="n-title" required placeholder="Headline (English)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="n-title-urdu" dir="rtl" placeholder="اردو عنوان (اختیاری)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-urdu">
+                            <input type="date" id="n-date" required class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
+                                <input type="checkbox" id="n-ticker" checked class="w-4 h-4 accent-heritage-800">
+                                Show in Top Breaking News Ticker
+                            </label>
+                        </div>
+                        <textarea id="n-summary" rows="3" required placeholder="Announcement details..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Publish News</button>
+                    </form>
+                    <div id="admin-news-list" class="space-y-3"></div>
+                </div>
+
+                <!-- TAB 4: ACTIVITIES & PHOTO GALLERY -->
+                <div id="admin-tab-activities" class="admin-tab-panel hidden space-y-6">
+                    <form onsubmit="saveActivity(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+                        <h3 class="font-serif text-lg font-bold text-heritage-900">Post Community Activity &amp; Photos</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" id="act-title" required placeholder="Activity / Event Title" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="date" id="act-date" required class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="act-category" required placeholder="Category (e.g. Medical Camp, Unit Meeting)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="act-location" placeholder="Location / Karachi Unit" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                        </div>
+                        <textarea id="act-desc" rows="3" required placeholder="Event report & highlights..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Upload Event Photos (Uploads to Supabase `activity-photos` bucket)</label>
+                            <input type="file" id="act-photos-input" accept="image/*" multiple class="text-xs">
+                        </div>
+                        <button type="submit" id="save-activity-btn" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Publish Activity</button>
+                    </form>
+                    <div id="admin-activities-list" class="grid md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- TAB 5: LEADERSHIP & CABINET -->
+                <div id="admin-tab-leadership" class="admin-tab-panel hidden space-y-6">
+                    <form onsubmit="saveLeader(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+                        <h3 class="font-serif text-lg font-bold text-heritage-900">Add / Edit Cabinet Leader</h3>
+                        <input type="hidden" id="l-id">
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <input type="text" id="l-name" required placeholder="Leader Full Name" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="l-role" required placeholder="Designation (e.g. President)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="l-urdu-role" dir="rtl" placeholder="عہدہ اردو میں (صدر)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-urdu">
+                            <input type="text" id="l-subcast" placeholder="Sub Cast (Gotra)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="number" id="l-sort" value="0" placeholder="Display Order" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600">Portrait Photo (`leadership-photos`)</label>
+                                <input type="file" id="l-photo-file" accept="image/*" class="text-xs">
+                            </div>
+                        </div>
+                        <input type="hidden" id="l-existing-photo-url">
+                        <textarea id="l-bio" rows="2" placeholder="Leader introduction / message..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                        <div class="flex gap-3">
+                            <button type="submit" id="save-leader-btn" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Save Leader</button>
+                            <button type="button" onclick="resetLeaderForm()" class="px-4 py-2.5 rounded-xl bg-stone-200 text-slate-700 text-xs font-bold cursor-pointer">Clear</button>
+                        </div>
+                    </form>
+                    <div id="admin-leadership-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- TAB 6: PROJECTS & MISSION/ABOUT -->
+                <div id="admin-tab-projects" class="admin-tab-panel hidden space-y-8">
+                    <form onsubmit="saveAboutMission(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+                        <h3 class="font-serif text-lg font-bold text-heritage-900">Edit About, Mission &amp; Hero Intro</h3>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Hero Subtitle</label>
+                            <textarea id="set-hero-subtitle" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">About Organization</label>
+                                <textarea id="set-about-text" rows="4" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Our Mission</label>
+                                <textarea id="set-mission-text" rows="4" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Update About &amp; Mission</button>
+                    </form>
+
+                    <form onsubmit="saveProject(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+                        <h3 class="font-serif text-lg font-bold text-heritage-900">Add Welfare Project</h3>
+                        <div class="grid sm:grid-cols-4 gap-4">
+                            <input type="text" id="p-title" required placeholder="Project Title" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <select id="p-category" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                                <option value="Education">Education</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Welfare">Welfare</option>
+                                <option value="Culture">Culture</option>
+                            </select>
+                            <input type="text" id="p-impact" placeholder="Impact Stat (e.g. 250+ Students)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            <input type="text" id="p-status" value="Active" placeholder="Status" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                        </div>
+                        <textarea id="p-desc" rows="2" required placeholder="Project description..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Add Project</button>
+                    </form>
+
+                    <div id="admin-projects-list" class="grid md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- TAB 7: CONTACT & IDENTITY SETTINGS -->
+                <div id="admin-tab-settings" class="admin-tab-panel hidden">
+                    <form onsubmit="saveIdentityContact(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4 max-w-3xl">
+                        <h3 class="font-serif text-lg font-bold text-heritage-900">Organization Identity &amp; Secretariat Contact</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Organization Name</label>
+                                <input type="text" id="set-org-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Registration Number</label>
+                                <input type="text" id="set-reg-no" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Urdu Tagline</label>
+                                <input type="text" id="set-urdu-tagline" dir="rtl" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-urdu">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Central Secretariat Address</label>
+                                <input type="text" id="set-address" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Phone Number</label>
+                                <input type="text" id="set-phone" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Official WhatsApp</label>
+                                <input type="text" id="set-whatsapp" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Official Email</label>
+                                <input type="email" id="set-email" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Office Hours</label>
+                                <input type="text" id="set-hours" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
+                            </div>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Save All Settings</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: MEMBER VERIFICATION & COMPULSORY UNIT ASSIGNMENT MODAL       -->
+    <!-- ===================================================================== -->
+    <div id="verify-member-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm overflow-y-auto p-4">
+        <div class="max-w-2xl mx-auto my-8 bg-white rounded-3xl shadow-2xl overflow-hidden border border-stone-200">
+            <div class="bg-heritage-950 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-amber-300">Verify Applicant &amp; Assign Karachi Unit</h3>
+                    <p id="vm-tracking-id" class="text-xs text-emerald-200 font-mono">AFBJ-2026-0000</p>
+                </div>
+                <button onclick="closeVerifyModal()" class="p-2 rounded-xl bg-white/10 text-white cursor-pointer">&times;</button>
+            </div>
+            <div class="p-6 space-y-5 text-sm">
+                <div id="vm-details-grid" class="grid sm:grid-cols-2 gap-3 bg-stone-50 p-4 rounded-2xl border border-stone-200 text-xs"></div>
+
+                <div class="space-y-2.5 bg-amber-50/70 p-4 rounded-2xl border border-amber-200">
+                    <p class="text-xs font-extrabold uppercase text-amber-900">Executive Verification Checklist</p>
+                    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="vm-cnic-verified" class="w-4 h-4 accent-heritage-800">
+                        CNIC &amp; Sub-Cast particulars verified
+                    </label>
+                    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="vm-refs-verified" class="w-4 h-4 accent-heritage-800">
+                        Both Karachi Unit References verified
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-heritage-900 mb-1.5">Assign Official Karachi Unit (Compulsory for Approval) *</label>
+                    <select id="vm-assigned-unit" class="w-full px-4 py-3 rounded-xl border-2 border-heritage-700 bg-white text-sm font-bold text-heritage-950 focus:outline-none">
+                        <option value="">-- Select Karachi Unit --</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Admin Remarks (Optional)</label>
+                    <input type="text" id="vm-remarks" placeholder="Internal verification notes..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs">
+                </div>
+
+                <!-- WhatsApp Approval Dispatch Box (Visible when Approved) -->
+                <div id="vm-whatsapp-box" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-4 space-y-3">
+                    <p class="text-xs font-extrabold text-emerald-900">Approved! Membership No: <span id="vm-approved-mem-no" class="font-mono text-sm underline"></span></p>
+                    <p class="text-xs text-slate-600">Send the official approval &amp; certificate download link directly to the member's WhatsApp:</p>
+                    <a id="vm-whatsapp-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-500 shadow">
+                        Send Certificate Link on WhatsApp
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-2 border-t border-stone-200">
+                    <button onclick="approveMemberApplication()" class="flex-1 py-3 rounded-xl bg-heritage-900 text-white font-bold text-xs sm:text-sm hover:bg-heritage-800 cursor-pointer">
+                        Approve &amp; Generate Certificate Link
+                    </button>
+                    <button onclick="rejectMemberApplication()" class="px-5 py-3 rounded-xl bg-red-100 text-red-700 font-bold text-xs sm:text-sm hover:bg-red-200 cursor-pointer">
+                        Reject
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: ACTIVITY MULTI-PHOTO LIGHTBOX                                -->
+    <!-- ===================================================================== -->
+    <div id="activity-lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto p-4">
+        <div class="max-w-4xl mx-auto my-8 bg-white rounded-3xl overflow-hidden shadow-2xl">
+            <div class="bg-heritage-950 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span id="lb-category" class="text-[11px] uppercase font-bold text-amber-300">Event</span>
+                    <h3 id="lb-title" class="font-serif text-xl font-bold">Activity Title</h3>
+                </div>
+                <button onclick="document.getElementById('activity-lightbox-modal').classList.add('hidden')" class="p-2 rounded-xl bg-white/10 text-white cursor-pointer">&times;</button>
+            </div>
+            <div class="p-6 space-y-5">
+                <p id="lb-meta" class="text-xs font-bold text-slate-500"></p>
+                <p id="lb-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+                <div id="lb-photos-grid" class="grid sm:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Banner (No alert() used anywhere) -->
+    <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-heritage-950 text-white border border-amber-400/50 px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+        <span id="toast-message">Action completed.</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. SUPABASE CLOUD CONFIGURATION
+        // =========================================================================
+        const SUPABASE_URL = 'https://nmlnstjobvluekaawcmv.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_-T_GiN_VmAIRvOqCfWs4iw_xbBudl6z';
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // App State
+        let siteSettings = {};
+        let unitsList = [];
+        let leadershipList = [];
+        let newsList = [];
+        let activitiesList = [];
+        let projectsList = [];
+        let adminMembersList = [];
+        let currentAdminSession = null;
+        let currentMemberFilter = 'pending';
+        let activeVerifyMember = null;
+        let activeCertificateRecord = null;
+        let currentProjectCategory = 'All';
+
+        // =========================================================================
+        // 2. INITIALIZATION & LIVE DATA FETCHING FROM SUPABASE
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkAuthSession();
+            await loadAllPublicData();
+            handleUrlHashRouting();
+            window.addEventListener('hashchange', handleUrlHashRouting);
+        });
+
+        async function checkAuthSession() {
+            const { data } = await sb.auth.getSession();
+            currentAdminSession = data?.session || null;
+            updateAdminNavState();
+
+            sb.auth.onAuthStateChange((_event, session) => {
+                currentAdminSession = session;
+                updateAdminNavState();
+            });
+        }
+
+        function updateAdminNavState() {
+            const label = document.getElementById('nav-admin-label');
+            if (currentAdminSession) {
+                label.textContent = 'CMS Dashboard';
+                document.getElementById('admin-logged-email').textContent = currentAdminSession.user.email;
+            } else {
+                label.textContent = 'Admin Portal';
+            }
+        }
+
+        async function loadAllPublicData() {
+            try {
+                const [
+                    settingsRes,
+                    unitsRes,
+                    leadersRes,
+                    newsRes,
+                    activitiesRes,
+                    projectsRes
+                ] = await Promise.all([
+                    sb.from('site_settings').select('*').eq('id', 1).maybeSingle(),
+                    sb.from('units').select('*').order('sort_order', { ascending: true }),
+                    sb.from('leadership').select('*').order('sort_order', { ascending: true }),
+                    sb.from('news').select('*').order('date', { ascending: false }),
+                    sb.from('activities').select('*').order('date', { ascending: false }),
+                    sb.from('projects').select('*').order('sort_order', { ascending: true })
+                ]);
+
+                for (const result of [settingsRes, unitsRes, leadersRes, newsRes, activitiesRes, projectsRes]) {
+                    if (result.error) throw result.error;
+                }
+
+                siteSettings = settingsRes.data || {};
+                unitsList = unitsRes.data || [];
+                leadershipList = leadersRes.data || [];
+                newsList = newsRes.data || [];
+                activitiesList = activitiesRes.data || [];
+                projectsList = projectsRes.data || [];
+                // Update Top Live Connection Badge
+                document.getElementById('db-status-dot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                document.getElementById('db-status-text').textContent = 'Live Cloud Connected';
+
+                // Render All Sections
+                applySiteSettingsToUI();
+                renderPublicUnits();
+                renderPublicLeadership();
+                renderPublicProjects();
+                renderPublicActivities();
+                renderPublicNews();
+                populateUnitsDatalist();
+            } catch (err) {
+                console.error('Supabase fetch error:', err);
+                document.getElementById('db-status-dot').className = 'w-2.5 h-2.5 rounded-full bg-red-500';
+                document.getElementById('db-status-text').textContent = 'Connection Notice — Check Internet';
+                showToast('Could not sync with Supabase: ' + (err.message || 'Network error'));
+            }
+        }
+
+        function applySiteSettingsToUI() {
+            const orgName = siteSettings.org_name || 'Anjuman-e-Falah-o-Behbood-e-Jattan Karachi';
+            const regNo = siteSettings.reg_no || 'Regd # 3324';
+
+            document.getElementById('topbar-reg-no').textContent = regNo;
+            document.getElementById('nav-org-name').textContent = orgName.replace(' Karachi', '');
+            document.getElementById('nav-reg-no').textContent = `Karachi • ${regNo}`;
+            document.getElementById('hero-reg-badge').textContent = `Government Registered Welfare Body • ${regNo}`;
+            document.getElementById('hero-org-title').textContent = orgName;
+            if (siteSettings.urdu_tagline) document.getElementById('hero-urdu-tagline').textContent = siteSettings.urdu_tagline;
+            if (siteSettings.hero_subtitle) document.getElementById('hero-subtitle').textContent = siteSettings.hero_subtitle;
+            if (siteSettings.about_text) document.getElementById('about-text-display').textContent = siteSettings.about_text;
+            if (siteSettings.mission_text) document.getElementById('mission-text-display').textContent = siteSettings.mission_text;
+
+            // Stats
+            document.getElementById('stat-units-count').textContent = unitsList.length;
+            document.getElementById('stat-members-count').textContent = '—';
+            document.getElementById('stat-projects-count').textContent = projectsList.length;
+
+            // Units Section Visibility Toggle
+            const showUnits = siteSettings.show_units_section !== false;
+            document.getElementById('units-section').classList.toggle('hidden', !showUnits);
+            document.getElementById('nav-units-link').classList.toggle('hidden', !showUnits);
+            document.getElementById('mobile-units-link').classList.toggle('hidden', !showUnits);
+
+            // Footer Contact
+            document.getElementById('footer-org-name').textContent = orgName;
+            document.getElementById('footer-copy-org').textContent = orgName;
+            document.getElementById('footer-reg-no').textContent = `Government Registered • ${regNo}`;
+            if (siteSettings.contact_address) document.getElementById('footer-address').textContent = siteSettings.contact_address;
+            if (siteSettings.contact_phone) document.getElementById('footer-phone').textContent = siteSettings.contact_phone;
+            if (siteSettings.contact_whatsapp) document.getElementById('footer-whatsapp').textContent = siteSettings.contact_whatsapp;
+            if (siteSettings.contact_email) document.getElementById('footer-email').textContent = siteSettings.contact_email;
+            if (siteSettings.office_hours) document.getElementById('footer-hours').textContent = siteSettings.office_hours;
+        }
+
+        // =========================================================================
+        // 3. PUBLIC RENDERERS (UNITS, LEADERSHIP, PROJECTS, ACTIVITIES, NEWS)
+        // =========================================================================
+        function renderPublicUnits() {
+            const grid = document.getElementById('public-units-grid');
+            const query = (document.getElementById('public-unit-search')?.value || '').toLowerCase();
+            const filtered = unitsList.filter(u =>
+                (u.name || '').toLowerCase().includes(query) ||
+                (u.code || '').toLowerCase().includes(query) ||
+                (u.area || '').toLowerCase().includes(query) ||
+                (u.incharge || '').toLowerCase().includes(query)
+            );
+
+            if (!filtered.length) {
+                grid.innerHTML = `<p class="col-span-full text-center text-slate-500 py-8">No Karachi units found matching your search.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(u => {
+                const cleanPhone = (u.phone || '').replace(/[^0-9]/g, '').replace(/^0/, '92');
+                const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Assalam-o-Alaikum ${u.incharge}, I am contacting you regarding ${u.name} of Anjuman-e-Falah-o-Behbood-e-Jattan Karachi.`)}` : '#membership-section';
+                return `
+                <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-xl bg-heritage-900 text-amber-300 text-xs font-extrabold tracking-wider">${escapeHTML(u.code)}</span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-heritage-800 border border-emerald-200 text-xs font-bold">Official Unit</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-heritage-950">${escapeHTML(u.name)}</h3>
+                        <p class="text-xs text-slate-600"><strong>Coverage Area:</strong> ${escapeHTML(u.area)}</p>
+                        <div class="bg-stone-50 rounded-2xl p-3.5 text-xs space-y-1 border border-stone-200/70">
+                            <p><span class="text-slate-500">Unit In-Charge:</span> <strong class="text-heritage-900">${escapeHTML(u.incharge)}</strong></p>
+                            ${u.general_secretary ? `<p><span class="text-slate-500">General Secretary:</span> <strong>${escapeHTML(u.general_secretary)}</strong></p>` : ''}
+                            ${u.office_address ? `<p><span class="text-slate-500">Office / Point:</span> ${escapeHTML(u.office_address)}</p>` : ''}
+                        </div>
+                        ${u.description ? `<p class="text-xs text-slate-500 leading-relaxed">${escapeHTML(u.description)}</p>` : ''}
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="applyUnderUnit('${escapeHTML(u.name)}')" class="flex-1 py-2.5 px-3 rounded-xl bg-heritage-900 text-white text-xs font-bold hover:bg-heritage-800 transition cursor-pointer">
+                            Apply Under Unit
+                        </button>
+                        ${cleanPhone ? `<a href="${waUrl}" target="_blank" rel="noopener" class="py-2.5 px-3.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold hover:bg-emerald-200 transition">WhatsApp</a>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function populateUnitsDatalist() {
+            const dl = document.getElementById('units-datalist');
+            dl.innerHTML = unitsList.map(u => `<option value="${escapeHTML(u.name)}">`).join('');
+        }
+
+        function applyUnderUnit(unitName) {
+            document.getElementById('preferred-unit-name').textContent = unitName;
+            document.getElementById('preferred-unit-badge').classList.remove('hidden');
+            const ref1Unit = document.getElementById('f-ref1-unit');
+            if (!ref1Unit.value) ref1Unit.value = unitName;
+            document.getElementById('membership-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearPreferredUnit() {
+            document.getElementById('preferred-unit-badge').classList.add('hidden');
+            document.getElementById('preferred-unit-name').textContent = '';
+        }
+
+        function renderPublicLeadership() {
+            const grid = document.getElementById('public-leadership-grid');
+            if (!leadershipList.length) {
+                grid.innerHTML = `<p class="col-span-full text-center text-slate-500">Leadership profiles will appear here once added in Admin Portal.</p>`;
+                return;
+            }
+            grid.innerHTML = leadershipList.map(l => {
+                const fallbackAvatar = `https://placehold.co/400x400/064e3b/fbbf24?text=${encodeURIComponent(l.name.split(' ').slice(0, 2).map(n => n[0]).join(''))}`;
+                const photo = l.photo_url || fallbackAvatar;
+                return `
+                <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition flex flex-col">
+                    <div class="aspect-square bg-heritage-900 relative overflow-hidden">
+                        <img src="${escapeHTML(photo)}" onerror="this.src='${fallbackAvatar}'" alt="${escapeHTML(l.name)}" class="w-full h-full object-cover">
+                        <div class="absolute bottom-3 left-3 right-3 bg-heritage-950/90 backdrop-blur-sm text-white px-3.5 py-2 rounded-2xl border border-amber-500/40">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">${escapeHTML(l.role)}</p>
+                            ${l.urdu_role ? `<p dir="rtl" class="font-urdu text-xs text-emerald-200">${escapeHTML(l.urdu_role)}</p>` : ''}
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-heritage-950">${escapeHTML(l.name)}</h3>
+                            ${l.sub_cast ? `<span class="inline-block text-[11px] font-bold text-gold-700 bg-gold-50 px-2.5 py-0.5 rounded-full border border-gold-200 mt-1">Sub-Cast: ${escapeHTML(l.sub_cast)}</span>` : ''}
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed pt-1">${escapeHTML(l.bio || 'Dedicated office bearer serving our Karachi community.')}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function filterPublicProjects(category) {
+            currentProjectCategory = category;
+            document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+                const active = btn.textContent.trim() === category;
+                btn.className = active
+                    ? 'proj-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-heritage-950 cursor-pointer'
+                    : 'proj-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 cursor-pointer';
+            });
+            renderPublicProjects();
+        }
+
+        function renderPublicProjects() {
+            const grid = document.getElementById('public-projects-grid');
+            const filtered = currentProjectCategory === 'All'
+                ? projectsList
+                : projectsList.filter(p => (p.category || '').toLowerCase() === currentProjectCategory.toLowerCase());
+
+            if (!filtered.length) {
+                grid.innerHTML = `<p class="col-span-full text-center text-emerald-200/70 py-8">No welfare projects listed under this category yet.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-heritage-900/75 border border-emerald-800 rounded-3xl p-6 space-y-4 hover:border-amber-400/50 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">${escapeHTML(p.category)}</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-800 text-emerald-200 text-xs font-bold">${escapeHTML(p.status || 'Active')}</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white">${escapeHTML(p.title)}</h3>
+                    <p class="text-sm text-emerald-100/85 leading-relaxed">${escapeHTML(p.description)}</p>
+                    ${p.impact_stat ? `<div class="pt-3 border-t border-emerald-800 text-xs font-extrabold text-amber-400">Impact: ${escapeHTML(p.impact_stat)}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function renderPublicActivities() {
+            const grid = document.getElementById('public-activities-grid');
+            if (!activitiesList.length) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-10 text-center border border-stone-200 text-slate-500 text-sm">Community event galleries and activity reports will appear here as soon as posted by the Secretariat Admin.</div>`;
+                return;
+            }
+
+            grid.innerHTML = activitiesList.map((act, idx) => {
+                const photos = Array.isArray(act.photos) ? act.photos : [];
+                const cover = photos[0] || `https://placehold.co/800x500/064e3b/fbbf24?text=${encodeURIComponent(act.category || 'Community Event')}`;
+                return `
+                <div class="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-lg transition flex flex-col">
+                    <div class="h-52 bg-heritage-900 relative overflow-hidden cursor-pointer" onclick="openActivityLightbox(${idx})">
+                        <img src="${escapeHTML(cover)}" onerror="this.src='https://placehold.co/800x500/064e3b/fbbf24?text=Activity'" alt="${escapeHTML(act.title)}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-heritage-950/85 text-amber-300 text-xs font-bold">${escapeHTML(act.category)}</span>
+                        ${photos.length > 1 ? `<span class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-black/75 text-white text-xs font-bold">+${photos.length - 1} Photos</span>` : ''}
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <p class="text-xs font-bold text-gold-700">${escapeHTML(act.date)} ${act.location ? '• ' + escapeHTML(act.location) : ''}</p>
+                            <h3 class="font-serif text-lg font-bold text-heritage-950 mt-1">${escapeHTML(act.title)}</h3>
+                            <p class="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">${escapeHTML(act.description)}</p>
+                        </div>
+                        <button onclick="openActivityLightbox(${idx})" class="text-left text-xs font-extrabold text-heritage-800 hover:text-gold-700 pt-2 cursor-pointer">
+                            View Full Event &amp; Photos &rarr;
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openActivityLightbox(idx) {
+            const act = activitiesList[idx];
+            if (!act) return;
+            document.getElementById('lb-category').textContent = act.category || 'Activity';
+            document.getElementById('lb-title').textContent = act.title;
+            document.getElementById('lb-meta').textContent = `${act.date} ${act.location ? '• ' + act.location : ''}`;
+            document.getElementById('lb-desc').textContent = act.description;
+            const photos = Array.isArray(act.photos) && act.photos.length
+                ? act.photos
+                : [`https://placehold.co/800x500/064e3b/fbbf24?text=${encodeURIComponent(act.title)}`];
+            document.getElementById('lb-photos-grid').innerHTML = photos.map(url => `
+                <img src="${escapeHTML(url)}" class="w-full h-64 object-cover rounded-2xl border border-stone-200">
+            `).join('');
+            document.getElementById('activity-lightbox-modal').classList.remove('hidden');
+        }
+
+        function renderPublicNews() {
+            const grid = document.getElementById('public-news-grid');
+            const tickerTrack = document.getElementById('ticker-track');
+
+            const tickerItems = newsList.filter(n => n.is_ticker);
+            if (tickerItems.length) {
+                const itemsHtml = tickerItems.map(n => `<span><strong>[${escapeHTML(n.date)}]</strong> ${escapeHTML(n.title)}</span>`).join('<span>•</span>');
+                tickerTrack.innerHTML = itemsHtml + '<span>•</span>' + itemsHtml;
+            }
+
+            if (!newsList.length) {
+                grid.innerHTML = `<p class="col-span-full text-slate-500 text-sm">No official announcements posted yet.</p>`;
+                return;
+            }
+
+            grid.innerHTML = newsList.map(n => `
+                <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-100 text-gold-800 text-xs font-bold">${escapeHTML(n.date)}</span>
+                    <h3 class="font-serif text-lg font-bold text-heritage-950">${escapeHTML(n.title)}</h3>
+                    ${n.title_urdu ? `<p dir="rtl" class="font-urdu text-base text-heritage-800 leading-loose">${escapeHTML(n.title_urdu)}</p>` : ''}
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(n.summary)}</p>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 4. MEMBERSHIP APPLICATION SUBMISSION (INSERTS DIRECTLY INTO SUPABASE)
+        // =========================================================================
+        function formatCNICInput(input) {
+            let digits = input.value.replace(/\D/g, '').slice(0, 13);
+            if (digits.length > 12) {
+                input.value = `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`;
+            } else if (digits.length > 5) {
+                input.value = `${digits.slice(0, 5)}-${digits.slice(5)}`;
+            } else {
+                input.value = digits;
+            }
+        }
+
+        async function submitMembershipForm(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submit-membership-btn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting Application to Cloud...';
+
+            let trackingId = '';
+            const payload = {
+                status: 'pending',
+                full_name: document.getElementById('f-full-name').value.trim(),
+                father_name: document.getElementById('f-father-name').value.trim(),
+                sub_cast: document.getElementById('f-sub-cast').value.trim(),
+                cnic: document.getElementById('f-cnic').value.trim(),
+                phone: document.getElementById('f-phone').value.trim(),
+                house_no: document.getElementById('f-house-no').value.trim(),
+                street: document.getElementById('f-street').value.trim(),
+                town_city: document.getElementById('f-town-city').value.trim(),
+                native_village: document.getElementById('f-native-village').value.trim(),
+                native_tehsil: document.getElementById('f-native-tehsil').value.trim(),
+                native_district: document.getElementById('f-native-district').value.trim(),
+                native_province: document.getElementById('f-native-province').value,
+                ref1_name: document.getElementById('f-ref1-name').value.trim(),
+                ref1_unit: document.getElementById('f-ref1-unit').value.trim(),
+                ref2_name: document.getElementById('f-ref2-name').value.trim(),
+                ref2_unit: document.getElementById('f-ref2-unit').value.trim()
+            };
+
+            try {
+                const { data: generatedTrackingId, error: trackingError } = await sb.rpc('next_membership_tracking_id');
+                if (trackingError) throw trackingError;
+                trackingId = generatedTrackingId;
+                payload.tracking_id = trackingId;
+                const { error } = await sb.from('memberships').insert([payload]);
+                if (error) throw error;
+
+                document.getElementById('receipt-tracking-id').textContent = trackingId;
+                document.getElementById('membership-receipt-box').classList.remove('hidden');
+                document.getElementById('membership-form').classList.add('hidden');
+                showToast('Membership application submitted! Tracking ID: ' + trackingId);
+            } catch (err) {
+                console.error('Membership insert failed:', err);
+                showToast('Error submitting application: ' + (err.message || 'Please check details'));
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Submit Membership Request for Verification';
+            }
+        }
+
+        function resetMembershipForm() {
+            document.getElementById('membership-form').reset();
+            document.getElementById('f-town-city').value = 'Karachi';
+            document.getElementById('membership-receipt-box').classList.add('hidden');
+            document.getElementById('membership-form').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 5. DIGITAL CERTIFICATE LOOKUP, WHATSAPP HASH ROUTING & PNG DOWNLOAD
+        // =========================================================================
+        function handleUrlHashRouting() {
+            const hash = window.location.hash || '';
+            if (hash.startsWith('#certificate/')) {
+                const query = decodeURIComponent(hash.replace('#certificate/', '').trim());
+                if (query) {
+                    openCertificateModal();
+                    document.getElementById('cert-search-input').value = query;
+                    document.getElementById('cert-search-status').className = 'text-sm p-4 rounded-2xl bg-amber-50 text-amber-900 border border-amber-200';
+                    document.getElementById('cert-search-status').textContent = 'Enter the member’s CNIC as well to securely verify this certificate.';
+                    document.getElementById('cert-search-status').classList.remove('hidden');
+                }
+            }
+        }
+
+        function openCertificateModal() {
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+            if (window.location.hash.startsWith('#certificate/')) {
+                history.replaceState(null, '', window.location.pathname);
+            }
+        }
+
+        async function searchCertificate(event) {
+            event.preventDefault();
+            const memberNo = document.getElementById('cert-search-input').value.trim().toUpperCase();
+            const cnic = document.getElementById('cert-cnic-input').value.trim();
+            if (memberNo && cnic) await fetchAndDisplayCertificate(memberNo, cnic);
+        }
+
+        async function fetchAndDisplayCertificate(memberNo, cnic) {
+            const statusBox = document.getElementById('cert-search-status');
+            const wrapper = document.getElementById('cert-display-wrapper');
+            statusBox.className = 'text-sm p-4 rounded-2xl bg-amber-50 text-amber-900 border border-amber-200';
+            statusBox.textContent = 'Securely verifying membership number and CNIC...';
+            statusBox.classList.remove('hidden');
+            wrapper.classList.add('hidden');
+
+            try {
+                // Use the database's restricted verifier; never select private membership rows publicly.
+                const { data, error } = await sb.rpc('verify_membership_certificate', {
+                    p_member_no: memberNo,
+                    p_cnic: cnic
+                });
+                if (error) throw error;
+                const record = Array.isArray(data) ? data[0] : data;
+
+                if (!record) {
+                    statusBox.className = 'text-sm p-4 rounded-2xl bg-red-50 text-red-800 border border-red-200 font-semibold';
+                    statusBox.textContent = 'No approved certificate matched both details. Check your membership number and CNIC, or contact the Secretariat.';
+                    return;
+                }
+
+                activeCertificateRecord = record;
+                statusBox.classList.add('hidden');
+                wrapper.classList.remove('hidden');
+
+                document.getElementById('cert-org-name').textContent = siteSettings.org_name || 'Anjuman-e-Falah-o-Behbood-e-Jattan Karachi';
+                document.getElementById('cert-reg-no').textContent = `Government Registered Social Welfare Organization • ${siteSettings.reg_no || 'Regd # 3324'}`;
+                document.getElementById('cert-member-name').textContent = record.full_name || 'Verified Member';
+                document.getElementById('cert-father-name').textContent = 'Verified';
+                document.getElementById('cert-sub-cast').textContent = 'Verified';
+                document.getElementById('cert-cnic').textContent = 'Verified privately';
+                document.getElementById('cert-assigned-unit').textContent = record.unit_name || 'Karachi Unit';
+                document.getElementById('cert-member-no').textContent = record.member_no;
+                document.getElementById('cert-issue-date').textContent = record.approved_at
+                    ? new Date(record.approved_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+                    : 'Officially Approved';
+            } catch (err) {
+                console.error('Certificate verification failed:', err);
+                statusBox.className = 'text-sm p-4 rounded-2xl bg-red-50 text-red-800 border border-red-200';
+                statusBox.textContent = 'Verification service is temporarily unavailable. Please try again or contact the Secretariat.';
+            }
+        }
+
+        async function downloadCertificatePNG() {
+            const element = document.getElementById('printable-certificate-area');
+            if (!element || !window.html2canvas) return;
+            showToast('Generating high-resolution PNG certificate...');
+            const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+            const link = document.createElement('a');
+            const fileCode = activeCertificateRecord?.member_no || 'Certificate';
+            link.download = `AFBJ-Karachi-${fileCode}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // =========================================================================
+        // 6. SUPABASE EMAIL + PASSWORD AUTHENTICATION FOR ADMIN PORTAL
+        // =========================================================================
+        function openAdminPortal() {
+            if (currentAdminSession) {
+                document.getElementById('admin-portal-modal').classList.remove('hidden');
+                loadAdminData();
+            } else {
+                document.getElementById('admin-login-error').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function closeAdminPortal() {
+            document.getElementById('admin-portal-modal').classList.add('hidden');
+            loadAllPublicData();
+        }
+
+        async function handleAdminLogin(event) {
+            event.preventDefault();
+            const btn = document.getElementById('admin-login-submit-btn');
+            const errBox = document.getElementById('admin-login-error');
+            const email = document.getElementById('admin-email-input').value.trim();
+            const password = document.getElementById('admin-password-input').value;
+
+            btn.disabled = true;
+            btn.textContent = 'Authenticating...';
+            errBox.classList.add('hidden');
+
+            try {
+                const { data, error } = await sb.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+                currentAdminSession = data.session;
+                updateAdminNavState();
+                closeAdminLoginModal();
+                document.getElementById('admin-portal-modal').classList.remove('hidden');
+                await loadAdminData();
+                showToast('Welcome Admin! Connected to Supabase CMS.');
+            } catch (err) {
+                errBox.textContent = err.message || 'Invalid Admin Email or Password.';
+                errBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Sign In to Admin Portal';
+            }
+        }
+
+        async function handleAdminLogout() {
+            await sb.auth.signOut();
+            currentAdminSession = null;
+            updateAdminNavState();
+            closeAdminPortal();
+            showToast('Signed out from Admin Portal.');
+        }
+
+        // =========================================================================
+        // 7. ADMIN PORTAL DATA LOADERS & 7-TAB CMS OPERATIONS
+        // =========================================================================
+        async function loadAdminData() {
+            const { data: members, error } = await sb
+                .from('memberships')
+                .select('*, units(name, code)')
+                .order('submitted_at', { ascending: false });
+
+            if (!error) {
+                adminMembersList = members || [];
+                renderAdminMembers();
+            }
+            renderAdminUnits();
+            renderAdminNews();
+            renderAdminActivities();
+            renderAdminLeadership();
+            renderAdminProjects();
+            populateAdminSettingsForms();
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.className = active
+                    ? 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-heritage-900 text-white cursor-pointer'
+                    : 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-100 text-slate-700 hover:bg-stone-200 cursor-pointer';
+            });
+        }
+
+        // --- TAB 1: MEMBERSHIPS & APPROVALS ---
+        function filterAdminMembers(status) {
+            currentMemberFilter = status;
+            document.querySelectorAll('.mem-filter-btn').forEach(btn => {
+                const active = btn.textContent.toLowerCase().startsWith(status);
+                btn.className = active
+                    ? 'mem-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-heritage-950 cursor-pointer'
+                    : 'mem-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-stone-200 text-slate-700 cursor-pointer';
+            });
+            renderAdminMembers();
+        }
+
+        function renderAdminMembers() {
+            document.getElementById('count-mem-pending').textContent = adminMembersList.filter(m => m.status === 'pending').length;
+            document.getElementById('count-mem-approved').textContent = adminMembersList.filter(m => m.status === 'approved').length;
+            document.getElementById('count-mem-rejected').textContent = adminMembersList.filter(m => m.status === 'rejected').length;
+
+            const search = (document.getElementById('admin-member-search')?.value || '').toLowerCase();
+            const list = adminMembersList.filter(m =>
+                m.status === currentMemberFilter &&
+                ((m.full_name || '').toLowerCase().includes(search) ||
+                 (m.cnic || '').toLowerCase().includes(search) ||
+                 (m.tracking_id || '').toLowerCase().includes(search) ||
+                 (m.member_no || '').toLowerCase().includes(search))
+            );
+
+            const container = document.getElementById('admin-members-list');
+            if (!list.length) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-stone-200 text-center text-xs text-slate-500">No ${currentMemberFilter} applications found.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(m => `
+                <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono font-extrabold text-heritage-900 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">${escapeHTML(m.member_no || m.tracking_id)}</span>
+                            <span class="font-bold text-slate-900 text-sm">${escapeHTML(m.full_name)}</span>
+                            <span class="text-slate-500">S/O ${escapeHTML(m.father_name)}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-gold-100 text-gold-800 font-bold">${escapeHTML(m.sub_cast)}</span>
+                        </div>
+                        <p class="text-slate-600">CNIC: <strong class="font-mono">${escapeHTML(m.cnic)}</strong> &bull; WhatsApp: <strong>${escapeHTML(m.phone)}</strong> &bull; ${escapeHTML(m.town_city)}</p>
+                        <p class="text-slate-500">Ref 1: <strong>${escapeHTML(m.ref1_name)}</strong> (${escapeHTML(m.ref1_unit)}) &bull; Ref 2: <strong>${escapeHTML(m.ref2_name)}</strong> (${escapeHTML(m.ref2_unit)})</p>
+                        ${m.units?.name ? `<p class="text-heritage-800 font-extrabold">Assigned Unit: ${escapeHTML(m.units.name)}</p>` : ''}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openVerifyMemberModal('${m.id}')" class="px-4 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold hover:bg-heritage-800 cursor-pointer">
+                            ${m.status === 'pending' ? 'Verify & Assign Unit' : 'Manage / WhatsApp Link'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openVerifyMemberModal(memberId) {
+            const m = adminMembersList.find(item => item.id === memberId);
+            if (!m) return;
+            activeVerifyMember = m;
+
+            document.getElementById('vm-tracking-id').textContent = `${m.tracking_id} ${m.member_no ? '• ' + m.member_no : ''}`;
+            document.getElementById('vm-details-grid').innerHTML = `
+                <div><span class="text-slate-500">Full Name:</span> <strong>${escapeHTML(m.full_name)}</strong></div>
+                <div><span class="text-slate-500">Father's Name:</span> <strong>${escapeHTML(m.father_name)}</strong></div>
+                <div><span class="text-slate-500">Sub Cast:</span> <strong>${escapeHTML(m.sub_cast)}</strong></div>
+                <div><span class="text-slate-500">CNIC:</span> <strong class="font-mono">${escapeHTML(m.cnic)}</strong></div>
+                <div><span class="text-slate-500">WhatsApp:</span> <strong>${escapeHTML(m.phone)}</strong></div>
+                <div><span class="text-slate-500">Present Address:</span> ${escapeHTML(m.house_no)}, ${escapeHTML(m.street)}, ${escapeHTML(m.town_city)}</div>
+                <div class="sm:col-span-2"><span class="text-slate-500">Native Address:</span> ${escapeHTML(m.native_village)}, Tehsil ${escapeHTML(m.native_tehsil)}, Dist. ${escapeHTML(m.native_district)}, ${escapeHTML(m.native_province)}</div>
+                <div><span class="text-slate-500">Reference 1:</span> <strong>${escapeHTML(m.ref1_name)}</strong> (${escapeHTML(m.ref1_unit)})</div>
+                <div><span class="text-slate-500">Reference 2:</span> <strong>${escapeHTML(m.ref2_name)}</strong> (${escapeHTML(m.ref2_unit)})</div>
+            `;
+
+            document.getElementById('vm-cnic-verified').checked = !!m.cnic_verified;
+            document.getElementById('vm-refs-verified').checked = !!m.refs_verified;
+            document.getElementById('vm-remarks').value = m.admin_remarks || '';
+
+            const unitSelect = document.getElementById('vm-assigned-unit');
+            unitSelect.innerHTML = `<option value="">-- Select Official Karachi Unit --</option>` +
+                unitsList.map(u => `<option value="${u.id}" ${m.assigned_unit_id === u.id ? 'selected' : ''}>${escapeHTML(u.code)} - ${escapeHTML(u.name)}</option>`).join('');
+
+            const waBox = document.getElementById('vm-whatsapp-box');
+            if (m.status === 'approved' && m.member_no) {
+                populateWhatsAppDispatch(m, m.member_no);
+                waBox.classList.remove('hidden');
+            } else {
+                waBox.classList.add('hidden');
+            }
+
+            document.getElementById('verify-member-modal').classList.remove('hidden');
+        }
+
+        function closeVerifyModal() {
+            document.getElementById('verify-member-modal').classList.add('hidden');
+            activeVerifyMember = null;
+        }
+
+        function populateWhatsAppDispatch(member, memNo) {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const certLink = `${baseUrl}#certificate/${encodeURIComponent(memNo)}`;
+            const cleanPhone = (member.phone || '').replace(/[^0-9]/g, '').replace(/^0/, '92');
+            const unitObj = unitsList.find(u => u.id === (member.assigned_unit_id || document.getElementById('vm-assigned-unit').value));
+            const msg = `Assalam-o-Alaikum ${member.full_name} Sahab,\n\nCongratulations! Your membership for *Anjuman-e-Falah-o-Behbood-e-Jattan Karachi (Regd # 3324)* has been APPROVED.\n\n*Membership No:* ${memNo}\n*Assigned Unit:* ${unitObj ? unitObj.name : 'Karachi Unit'}\n\nOpen this link to view and download your official Membership Certificate:\n${certLink}`;
+
+            document.getElementById('vm-approved-mem-no').textContent = memNo;
+            document.getElementById('vm-whatsapp-link').href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+        }
+
+        async function approveMemberApplication() {
+            if (!activeVerifyMember) return;
+            const assignedUnitId = document.getElementById('vm-assigned-unit').value;
+            if (!assignedUnitId) {
+                showToast('Compulsory Step: Please select and assign a Karachi Unit before approving.');
+                return;
+            }
+
+            const updates = {
+                status: 'approved',
+                assigned_unit_id: assignedUnitId,
+                cnic_verified: document.getElementById('vm-cnic-verified').checked,
+                refs_verified: document.getElementById('vm-refs-verified').checked,
+                admin_remarks: document.getElementById('vm-remarks').value.trim()
+            };
+
+            const { data: approvedRow, error } = await sb.from('memberships')
+                .update(updates)
+                .eq('id', activeVerifyMember.id)
+                .select('member_no, approved_at')
+                .single();
+            if (error) {
+                showToast('Approval failed: ' + error.message);
+                return;
+            }
+
+            const memNo = approvedRow.member_no;
+            activeVerifyMember = { ...activeVerifyMember, ...updates, ...approvedRow };
+            populateWhatsAppDispatch(activeVerifyMember, memNo);
+            document.getElementById('vm-whatsapp-box').classList.remove('hidden');
+            await loadAdminData();
+            showToast(`Member Approved (${memNo}) & Unit Assigned!`);
+        }
+
+        async function rejectMemberApplication() {
+            if (!activeVerifyMember) return;
+            const { error } = await sb.from('memberships').update({
+                status: 'rejected',
+                admin_remarks: document.getElementById('vm-remarks').value.trim()
+            }).eq('id', activeVerifyMember.id);
+
+            if (error) {
+                showToast('Error: ' + error.message);
+                return;
+            }
+            closeVerifyModal();
+            await loadAdminData();
+            showToast('Application marked as rejected.');
+        }
+
+        // --- TAB 2: KARACHI UNITS MANAGEMENT ---
+        function renderAdminUnits() {
+            document.getElementById('toggle-units-visibility').checked = siteSettings.show_units_section !== false;
+            document.getElementById('admin-units-list').innerHTML = unitsList.map(u => `
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-start justify-between gap-3">
+                    <div class="text-xs space-y-1">
+                        <span class="font-extrabold text-heritage-900">${escapeHTML(u.code)} — ${escapeHTML(u.name)}</span>
+                        <p class="text-slate-600">${escapeHTML(u.area)}</p>
+                        <p class="text-slate-500">In-Charge: ${escapeHTML(u.incharge)} (${escapeHTML(u.phone || 'N/A')})</p>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="editUnit('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">Edit</button>
+                        <button onclick="deleteUnit('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Del</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function toggleUnitsSectionVisibility(isVisible) {
+            const { error } = await sb.from('site_settings').update({ show_units_section: isVisible }).eq('id', 1);
+            if (!error) {
+                siteSettings.show_units_section = isVisible;
+                showToast(isVisible ? 'Units section is now visible on public website.' : 'Units section hidden from public website.');
+            }
+        }
+
+        function editUnit(id) {
+            const u = unitsList.find(x => x.id === id);
+            if (!u) return;
+            document.getElementById('u-id').value = u.id;
+            document.getElementById('u-code').value = u.code;
+            document.getElementById('u-name').value = u.name;
+            document.getElementById('u-area').value = u.area;
+            document.getElementById('u-incharge').value = u.incharge;
+            document.getElementById('u-secretary').value = u.general_secretary || '';
+            document.getElementById('u-phone').value = u.phone || '';
+            document.getElementById('u-office').value = u.office_address || '';
+            document.getElementById('u-sort').value = u.sort_order || 0;
+            document.getElementById('u-desc').value = u.description || '';
+        }
+
+        function resetUnitForm() {
+            document.getElementById('u-id').value = '';
+            document.getElementById('u-code').value = '';
+            document.getElementById('u-name').value = '';
+            document.getElementById('u-area').value = '';
+            document.getElementById('u-incharge').value = '';
+            document.getElementById('u-secretary').value = '';
+            document.getElementById('u-phone').value = '';
+            document.getElementById('u-office').value = '';
+            document.getElementById('u-sort').value = '0';
+            document.getElementById('u-desc').value = '';
+        }
+
+        async function saveUnit(e) {
+            e.preventDefault();
+            const id = document.getElementById('u-id').value;
+            const payload = {
+                code: document.getElementById('u-code').value.trim(),
+                name: document.getElementById('u-name').value.trim(),
+                area: document.getElementById('u-area').value.trim(),
+                incharge: document.getElementById('u-incharge').value.trim(),
+                general_secretary: document.getElementById('u-secretary').value.trim(),
+                phone: document.getElementById('u-phone').value.trim(),
+                office_address: document.getElementById('u-office').value.trim(),
+                sort_order: parseInt(document.getElementById('u-sort').value || '0', 10),
+                description: document.getElementById('u-desc').value.trim()
+            };
+            const res = id
+                ? await sb.from('units').update(payload).eq('id', id)
+                : await sb.from('units').insert([payload]);
+
+            if (res.error) return showToast('Unit save error: ' + res.error.message);
+            resetUnitForm();
+            await loadAllPublicData();
+            renderAdminUnits();
+            showToast('Karachi Unit saved to Supabase!');
+        }
+
+        async function deleteUnit(id) {
+            const { error } = await sb.from('units').delete().eq('id', id);
+            if (error) return showToast('Delete failed: ' + error.message);
+            await loadAllPublicData();
+            renderAdminUnits();
+            showToast('Unit deleted.');
+        }
+
+        // --- TAB 3: NEWS ---
+        function renderAdminNews() {
+            document.getElementById('admin-news-list').innerHTML = newsList.map(n => `
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between gap-3">
+                    <div class="text-xs">
+                        <span class="font-bold text-gold-700">${escapeHTML(n.date)}</span> ${n.is_ticker ? '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">Ticker</span>' : ''}
+                        <p class="font-bold text-slate-900 text-sm">${escapeHTML(n.title)}</p>
+                    </div>
+                    <button onclick="deleteNews('${n.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        async function saveNews(e) {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById('n-title').value.trim(),
+                title_urdu: document.getElementById('n-title-urdu').value.trim(),
+                date: document.getElementById('n-date').value,
+                is_ticker: document.getElementById('n-ticker').checked,
+                summary: document.getElementById('n-summary').value.trim()
+            };
+            const { error } = await sb.from('news').insert([payload]);
+            if (error) return showToast('Error: ' + error.message);
+            e.target.reset();
+            await loadAllPublicData();
+            renderAdminNews();
+            showToast('News published to Supabase!');
+        }
+
+        async function deleteNews(id) {
+            await sb.from('news').delete().eq('id', id);
+            await loadAllPublicData();
+            renderAdminNews();
+            showToast('News removed.');
+        }
+
+        // --- TAB 4: ACTIVITIES & STORAGE BUCKET UPLOAD ---
+        function renderAdminActivities() {
+            document.getElementById('admin-activities-list').innerHTML = activitiesList.map(a => `
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between gap-3">
+                    <div class="text-xs">
+                        <p class="font-bold text-heritage-900 text-sm">${escapeHTML(a.title)}</p>
+                        <p class="text-slate-500">${escapeHTML(a.date)} &bull; ${(a.photos || []).length} Photo(s)</p>
+                    </div>
+                    <button onclick="deleteActivity('${a.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        async function saveActivity(e) {
+            e.preventDefault();
+            const btn = document.getElementById('save-activity-btn');
+            btn.disabled = true;
+            btn.textContent = 'Uploading Photos & Saving...';
+
+            try {
+                const files = Array.from(document.getElementById('act-photos-input').files || []);
+                const photoUrls = [];
+
+                for (const file of files) {
+                    const ext = file.name.split('.').pop() || 'jpg';
+                    const filePath = `event-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+                    const { error: upErr } = await sb.storage.from('activity-photos').upload(filePath, file);
+                    if (upErr) throw upErr;
+                    const { data: pub } = sb.storage.from('activity-photos').getPublicUrl(filePath);
+                    if (pub?.publicUrl) photoUrls.push(pub.publicUrl);
+                }
+
+                const payload = {
+                    title: document.getElementById('act-title').value.trim(),
+                    date: document.getElementById('act-date').value,
+                    category: document.getElementById('act-category').value.trim(),
+                    location: document.getElementById('act-location').value.trim(),
+                    description: document.getElementById('act-desc').value.trim(),
+                    photos: photoUrls
+                };
+
+                const { error } = await sb.from('activities').insert([payload]);
+                if (error) throw error;
+
+                e.target.reset();
+                await loadAllPublicData();
+                renderAdminActivities();
+                showToast('Activity & photos published!');
+            } catch (err) {
+                showToast('Activity upload error: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Publish Activity';
+            }
+        }
+
+        async function deleteActivity(id) {
+            await sb.from('activities').delete().eq('id', id);
+            await loadAllPublicData();
+            renderAdminActivities();
+            showToast('Activity deleted.');
+        }
+
+        // --- TAB 5: LEADERSHIP & PORTRAIT BUCKET UPLOAD ---
+        function renderAdminLeadership() {
+            document.getElementById('admin-leadership-list').innerHTML = leadershipList.map(l => `
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between gap-3">
+                    <div class="text-xs">
+                        <p class="font-bold text-heritage-950 text-sm">${escapeHTML(l.name)}</p>
+                        <p class="text-gold-700 font-bold">${escapeHTML(l.role)}</p>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="editLeader('${l.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">Edit</button>
+                        <button onclick="deleteLeader('${l.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Del</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editLeader(id) {
+            const l = leadershipList.find(x => x.id === id);
+            if (!l) return;
+            document.getElementById('l-id').value = l.id;
+            document.getElementById('l-name').value = l.name;
+            document.getElementById('l-role').value = l.role;
+            document.getElementById('l-urdu-role').value = l.urdu_role || '';
+            document.getElementById('l-subcast').value = l.sub_cast || '';
+            document.getElementById('l-sort').value = l.sort_order || 0;
+            document.getElementById('l-existing-photo-url').value = l.photo_url || '';
+            document.getElementById('l-bio').value = l.bio || '';
+        }
+
+        function resetLeaderForm() {
+            document.getElementById('l-id').value = '';
+            document.getElementById('l-name').value = '';
+            document.getElementById('l-role').value = '';
+            document.getElementById('l-urdu-role').value = '';
+            document.getElementById('l-subcast').value = '';
+            document.getElementById('l-sort').value = '0';
+            document.getElementById('l-existing-photo-url').value = '';
+            document.getElementById('l-photo-file').value = '';
+            document.getElementById('l-bio').value = '';
+        }
+
+        async function saveLeader(e) {
+            e.preventDefault();
+            const btn = document.getElementById('save-leader-btn');
+            btn.disabled = true;
+            btn.textContent = 'Saving Leader...';
+
+            try {
+                const id = document.getElementById('l-id').value;
+                let photoUrl = document.getElementById('l-existing-photo-url').value;
+                const file = document.getElementById('l-photo-file').files?.[0];
+
+                if (file) {
+                    const ext = file.name.split('.').pop() || 'jpg';
+                    const filePath = `leader-${Date.now()}.${ext}`;
+                    const { error: upErr } = await sb.storage.from('leadership-photos').upload(filePath, file);
+                    if (upErr) throw upErr;
+                    const { data: pub } = sb.storage.from('leadership-photos').getPublicUrl(filePath);
+                    if (pub?.publicUrl) photoUrl = pub.publicUrl;
+                }
+
+                const payload = {
+                    name: document.getElementById('l-name').value.trim(),
+                    role: document.getElementById('l-role').value.trim(),
+                    urdu_role: document.getElementById('l-urdu-role').value.trim(),
+                    sub_cast: document.getElementById('l-subcast').value.trim(),
+                    sort_order: parseInt(document.getElementById('l-sort').value || '0', 10),
+                    bio: document.getElementById('l-bio').value.trim(),
+                    photo_url: photoUrl
+                };
+
+                const res = id
+                    ? await sb.from('leadership').update(payload).eq('id', id)
+                    : await sb.from('leadership').insert([payload]);
+                if (res.error) throw res.error;
+
+                resetLeaderForm();
+                await loadAllPublicData();
+                renderAdminLeadership();
+                showToast('Cabinet leader profile saved!');
+            } catch (err) {
+                showToast('Error saving leader: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Leader';
+            }
+        }
+
+        async function deleteLeader(id) {
+            await sb.from('leadership').delete().eq('id', id);
+            await loadAllPublicData();
+            renderAdminLeadership();
+            showToast('Leader removed.');
+        }
+
+        // --- TAB 6 & 7: PROJECTS, ABOUT/MISSION & IDENTITY SETTINGS ---
+        function renderAdminProjects() {
+            document.getElementById('admin-projects-list').innerHTML = projectsList.map(p => `
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between gap-3">
+                    <div class="text-xs">
+                        <span class="font-bold text-gold-700">${escapeHTML(p.category)}</span>
+                        <p class="font-bold text-heritage-950 text-sm">${escapeHTML(p.title)}</p>
+                    </div>
+                    <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        async function saveProject(e) {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById('p-title').value.trim(),
+                category: document.getElementById('p-category').value,
+                impact_stat: document.getElementById('p-impact').value.trim(),
+                status: document.getElementById('p-status').value.trim(),
+                description: document.getElementById('p-desc').value.trim()
+            };
+            const { error } = await sb.from('projects').insert([payload]);
+            if (error) return showToast('Error: ' + error.message);
+            e.target.reset();
+            await loadAllPublicData();
+            renderAdminProjects();
+            showToast('Welfare project added!');
+        }
+
+        async function deleteProject(id) {
+            await sb.from('projects').delete().eq('id', id);
+            await loadAllPublicData();
+            renderAdminProjects();
+            showToast('Project deleted.');
+        }
+
+        function populateAdminSettingsForms() {
+            document.getElementById('set-hero-subtitle').value = siteSettings.hero_subtitle || '';
+            document.getElementById('set-about-text').value = siteSettings.about_text || '';
+            document.getElementById('set-mission-text').value = siteSettings.mission_text || '';
+            document.getElementById('set-org-name').value = siteSettings.org_name || 'Anjuman-e-Falah-o-Behbood-e-Jattan Karachi';
+            document.getElementById('set-reg-no').value = siteSettings.reg_no || 'Regd # 3324';
+            document.getElementById('set-urdu-tagline').value = siteSettings.urdu_tagline || '';
+            document.getElementById('set-address').value = siteSettings.contact_address || '';
+            document.getElementById('set-phone').value = siteSettings.contact_phone || '';
+            document.getElementById('set-whatsapp').value = siteSettings.contact_whatsapp || '';
+            document.getElementById('set-email').value = siteSettings.contact_email || '';
+            document.getElementById('set-hours').value = siteSettings.office_hours || '';
+        }
+
+        async function saveAboutMission(e) {
+            e.preventDefault();
+            const { error } = await sb.from('site_settings').update({
+                hero_subtitle: document.getElementById('set-hero-subtitle').value.trim(),
+                about_text: document.getElementById('set-about-text').value.trim(),
+                mission_text: document.getElementById('set-mission-text').value.trim(),
+                updated_at: new Date().toISOString()
+            }).eq('id', 1);
+            if (error) return showToast('Error: ' + error.message);
+            await loadAllPublicData();
+            showToast('About & Mission updated!');
+        }
+
+        async function saveIdentityContact(e) {
+            e.preventDefault();
+            const { error } = await sb.from('site_settings').update({
+                org_name: document.getElementById('set-org-name').value.trim(),
+                reg_no: document.getElementById('set-reg-no').value.trim(),
+                urdu_tagline: document.getElementById('set-urdu-tagline').value.trim(),
+                contact_address: document.getElementById('set-address').value.trim(),
+                contact_phone: document.getElementById('set-phone').value.trim(),
+                contact_whatsapp: document.getElementById('set-whatsapp').value.trim(),
+                contact_email: document.getElementById('set-email').value.trim(),
+                office_hours: document.getElementById('set-hours').value.trim(),
+                updated_at: new Date().toISOString()
+            }).eq('id', 1);
+            if (error) return showToast('Error: ' + error.message);
+            await loadAllPublicData();
+            showToast('Organization identity & contact saved!');
+        }
+
+        function exportDatabaseBackupJSON() {
+            const backup = {
+                exported_at: new Date().toISOString(),
+                site_settings: siteSettings,
+                units: unitsList,
+                memberships: adminMembersList,
+                leadership: leadershipList,
+                news: newsList,
+                activities: activitiesList,
+                projects: projectsList
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `AFBJ-3324-Supabase-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('JSON Backup downloaded.');
+        }
+
+        // =========================================================================
+        // 8. UI HELPERS
+        // =========================================================================
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => banner.classList.add('hidden'), 4500);
+        }
+    </script>
+</body>
+</html>
