@@ -43,7 +43,7 @@ export default function App() {
           if (node.tagName === 'SCRIPT') await addScript(node);
           else if (!['TITLE', 'META'].includes(node.tagName)) document.head.appendChild(node.cloneNode(true));
         }
-        root.innerHTML = parsed.body.innerHTML.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, '');
+        root.innerHTML = parsed.body.innerHTML.replace(/<script\b[\s\S]*?<\/script>/gi, '');
         for (const script of parsed.body.querySelectorAll('script')) await addScript(script);
         if (cancelled) return;
         document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
