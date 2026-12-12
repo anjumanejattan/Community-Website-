@@ -1000,6 +1000,12 @@
         document.addEventListener('DOMContentLoaded', async () => {
             await checkAuthSession();
             await loadAllPublicData();
+            setupPublicRealtime();
+            // Re-check when visitors return to an already-open tab.
+            window.addEventListener('focus', loadAllPublicData);
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') loadAllPublicData();
+            });
             handleUrlHashRouting();
             window.addEventListener('hashchange', handleUrlHashRouting);
         });
@@ -1023,6 +1029,26 @@
             } else {
                 label.textContent = 'Admin Portal';
             }
+        }
+
+        // Keep every public section in sync when an administrator saves changes.
+        // Only public content tables are subscribed; private membership records are excluded.
+        let publicContentChannel = null;
+        function setupPublicRealtime() {
+            if (publicContentChannel) return;
+            publicContentChannel = sb.channel('public-website-content-sync');
+            for (const table of ['site_settings', 'units', 'leadership', 'news', 'activities', 'projects']) {
+                publicContentChannel.on('postgres_changes', {
+                    event: '*',
+                    schema: 'public',
+                    table
+                }, async () => {
+                    await loadAllPublicData();
+                });
+            }
+            publicContentChannel.subscribe((status) => {
+                console.info('Public content sync:', status);
+            });
         }
 
         async function loadAllPublicData() {
@@ -2055,20 +2081,21 @@
 
         async function saveAboutMission(e) {
             e.preventDefault();
-            const { error } = await sb.from('site_settings').update({
+            const { data, error } = await sb.from('site_settings').update({
                 hero_subtitle: document.getElementById('set-hero-subtitle').value.trim(),
                 about_text: document.getElementById('set-about-text').value.trim(),
                 mission_text: document.getElementById('set-mission-text').value.trim(),
                 updated_at: new Date().toISOString()
-            }).eq('id', 1);
-            if (error) return showToast('Error: ' + error.message);
+            }).eq('id', 1).select('id').maybeSingle();
+            if (error) return showToast('Could not save About & Mission: ' + error.message);
+            if (!data) return showToast('Not saved: this admin account lacks the required admin permission, or settings row #1 was not found.');
             await loadAllPublicData();
-            showToast('About & Mission updated!');
+            showToast('About & Mission saved and website refreshed!');
         }
 
         async function saveIdentityContact(e) {
             e.preventDefault();
-            const { error } = await sb.from('site_settings').update({
+            const { data, error } = await sb.from('site_settings').update({
                 org_name: document.getElementById('set-org-name').value.trim(),
                 reg_no: document.getElementById('set-reg-no').value.trim(),
                 urdu_tagline: document.getElementById('set-urdu-tagline').value.trim(),
@@ -2078,10 +2105,11 @@
                 contact_email: document.getElementById('set-email').value.trim(),
                 office_hours: document.getElementById('set-hours').value.trim(),
                 updated_at: new Date().toISOString()
-            }).eq('id', 1);
-            if (error) return showToast('Error: ' + error.message);
+            }).eq('id', 1).select('id').maybeSingle();
+            if (error) return showToast('Could not save organization details: ' + error.message);
+            if (!data) return showToast('Not saved: this admin account lacks the required admin permission, or settings row #1 was not found.');
             await loadAllPublicData();
-            showToast('Organization identity & contact saved!');
+            showToast('Organization details saved and website refreshed!');
         }
 
         function exportDatabaseBackupJSON() {
