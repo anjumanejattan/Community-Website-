@@ -1767,11 +1767,14 @@
         }
 
         async function toggleUnitsSectionVisibility(isVisible) {
-            const { error } = await sb.from('site_settings').update({ show_units_section: isVisible }).eq('id', 1);
-            if (!error) {
-                siteSettings.show_units_section = isVisible;
-                showToast(isVisible ? 'Units section is now visible on public website.' : 'Units section hidden from public website.');
-            }
+            const { data, error } = await sb.from('site_settings')
+                .update({ show_units_section: isVisible, updated_at: new Date().toISOString() })
+                .eq('id', 1).select('id').maybeSingle();
+            if (error) return showToast('Could not update units visibility: ' + error.message);
+            if (!data) return showToast('Units visibility was not changed: admin permission or settings row is missing.');
+            siteSettings.show_units_section = isVisible;
+            await loadAllPublicData();
+            showToast(isVisible ? 'Units section is now visible on public website.' : 'Units section hidden from public website.');
         }
 
         function editUnit(id) {
@@ -1866,7 +1869,9 @@
         }
 
         async function deleteNews(id) {
-            await sb.from('news').delete().eq('id', id);
+            const { data, error } = await sb.from('news').delete().eq('id', id).select('id');
+            if (error) return showToast('News deletion failed: ' + error.message);
+            if (!data?.length) return showToast('News was not deleted: check admin permission or whether the item still exists.');
             await loadAllPublicData();
             renderAdminNews();
             showToast('News removed.');
@@ -1929,7 +1934,9 @@
         }
 
         async function deleteActivity(id) {
-            await sb.from('activities').delete().eq('id', id);
+            const { data, error } = await sb.from('activities').delete().eq('id', id).select('id');
+            if (error) return showToast('Activity deletion failed: ' + error.message);
+            if (!data?.length) return showToast('Activity was not deleted: check admin permission or whether the item still exists.');
             await loadAllPublicData();
             renderAdminActivities();
             showToast('Activity deleted.');
@@ -2024,7 +2031,9 @@
         }
 
         async function deleteLeader(id) {
-            await sb.from('leadership').delete().eq('id', id);
+            const { data, error } = await sb.from('leadership').delete().eq('id', id).select('id');
+            if (error) return showToast('Leader deletion failed: ' + error.message);
+            if (!data?.length) return showToast('Leader was not deleted: check admin permission or whether the profile still exists.');
             await loadAllPublicData();
             renderAdminLeadership();
             showToast('Leader removed.');
@@ -2061,7 +2070,9 @@
         }
 
         async function deleteProject(id) {
-            await sb.from('projects').delete().eq('id', id);
+            const { data, error } = await sb.from('projects').delete().eq('id', id).select('id');
+            if (error) return showToast('Project deletion failed: ' + error.message);
+            if (!data?.length) return showToast('Project was not deleted: check admin permission or whether the item still exists.');
             await loadAllPublicData();
             renderAdminProjects();
             showToast('Project deleted.');
