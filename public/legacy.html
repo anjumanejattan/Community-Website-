@@ -1108,10 +1108,10 @@
             document.getElementById('nav-reg-no').textContent = `Karachi • ${regNo}`;
             document.getElementById('hero-reg-badge').textContent = `Government Registered Welfare Body • ${regNo}`;
             document.getElementById('hero-org-title').textContent = orgName;
-            if (siteSettings.urdu_tagline) document.getElementById('hero-urdu-tagline').textContent = siteSettings.urdu_tagline;
-            if (siteSettings.hero_subtitle) document.getElementById('hero-subtitle').textContent = siteSettings.hero_subtitle;
-            if (siteSettings.about_text) document.getElementById('about-text-display').textContent = siteSettings.about_text;
-            if (siteSettings.mission_text) document.getElementById('mission-text-display').textContent = siteSettings.mission_text;
+            document.getElementById('hero-urdu-tagline').textContent = siteSettings.urdu_tagline || '';
+            document.getElementById('hero-subtitle').textContent = siteSettings.hero_subtitle || '';
+            document.getElementById('about-text-display').textContent = siteSettings.about_text || '';
+            document.getElementById('mission-text-display').textContent = siteSettings.mission_text || '';
 
             // Stats
             document.getElementById('stat-units-count').textContent = unitsList.length;
@@ -1128,11 +1128,11 @@
             document.getElementById('footer-org-name').textContent = orgName;
             document.getElementById('footer-copy-org').textContent = orgName;
             document.getElementById('footer-reg-no').textContent = `Government Registered • ${regNo}`;
-            if (siteSettings.contact_address) document.getElementById('footer-address').textContent = siteSettings.contact_address;
-            if (siteSettings.contact_phone) document.getElementById('footer-phone').textContent = siteSettings.contact_phone;
-            if (siteSettings.contact_whatsapp) document.getElementById('footer-whatsapp').textContent = siteSettings.contact_whatsapp;
-            if (siteSettings.contact_email) document.getElementById('footer-email').textContent = siteSettings.contact_email;
-            if (siteSettings.office_hours) document.getElementById('footer-hours').textContent = siteSettings.office_hours;
+            document.getElementById('footer-address').textContent = siteSettings.contact_address || '';
+            document.getElementById('footer-phone').textContent = siteSettings.contact_phone || '';
+            document.getElementById('footer-whatsapp').textContent = siteSettings.contact_whatsapp || '';
+            document.getElementById('footer-email').textContent = siteSettings.contact_email || '';
+            document.getElementById('footer-hours').textContent = siteSettings.office_hours || '';
         }
 
         // =========================================================================
@@ -1319,6 +1319,8 @@
             if (tickerItems.length) {
                 const itemsHtml = tickerItems.map(n => `<span><strong>[${escapeHTML(n.date)}]</strong> ${escapeHTML(n.title)}</span>`).join('<span>•</span>');
                 tickerTrack.innerHTML = itemsHtml + '<span>•</span>' + itemsHtml;
+            } else {
+                tickerTrack.textContent = 'Welcome to Anjuman-e-Falah-o-Behbood-e-Jattan Karachi (Regd # 3324) — Serving Community & Humanity Across Karachi.';
             }
 
             if (!newsList.length) {
