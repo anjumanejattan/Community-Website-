@@ -2116,21 +2116,15 @@
             const placeholder = document.getElementById('admin-logo-placeholder');
             const navImg = document.getElementById('nav-logo-image');
             const fallback = document.getElementById('nav-logo-fallback');
-            if (url) {
-                adminImg.src = url;
-                adminImg.classList.remove('hidden');
-                placeholder.classList.add('hidden');
-                navImg.src = url;
-                navImg.classList.remove('hidden');
-                fallback.classList.add('hidden');
-            } else {
-                adminImg.removeAttribute('src');
-                adminImg.classList.add('hidden');
-                placeholder.classList.remove('hidden');
-                navImg.removeAttribute('src');
-                navImg.classList.add('hidden');
-                fallback.classList.remove('hidden');
-            }
+            // Keep the uploaded organization emblem visible on the React site
+            // until an administrator replaces it through the logo uploader.
+            const logoSource = url || 'data:image/jpeg;base64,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';
+            adminImg.src = logoSource;
+            adminImg.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            navImg.src = logoSource;
+            navImg.classList.remove('hidden');
+            fallback.classList.add('hidden');
         }
 
         async function uploadOrganizationLogo() {
