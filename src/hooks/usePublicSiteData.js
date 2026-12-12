@@ -2,8 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { fetchPublicSiteData } from '../services/siteData.js';
 import { isSupabaseConfigured, supabase } from '../lib/supabase.js';
 
-const PUBLIC_TABLES = ['site_settings', 'units', 'leadership', 'news', 'activities', 'projects'];
-
 export function usePublicSiteData() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(isSupabaseConfigured);
