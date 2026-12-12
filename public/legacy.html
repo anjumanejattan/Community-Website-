@@ -111,8 +111,9 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Emblem -->
                 <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-heritage-900 to-heritage-700 border-2 border-gold-500 flex items-center justify-center text-gold-300 shadow-md group-hover:scale-105 transition">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <div id="nav-logo-frame" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-heritage-900 to-heritage-700 border-2 border-gold-500 flex items-center justify-center text-gold-300 shadow-md group-hover:scale-105 transition overflow-hidden">
+                        <img id="nav-logo-image" alt="Organization logo" class="hidden w-full h-full object-contain bg-white p-0.5">
+                        <svg id="nav-logo-fallback" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
                         </svg>
@@ -845,6 +846,22 @@
                 <div id="admin-tab-settings" class="admin-tab-panel hidden">
                     <form onsubmit="saveIdentityContact(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4 max-w-3xl">
                         <h3 class="font-serif text-lg font-bold text-heritage-900">Organization Identity &amp; Secretariat Contact</h3>
+                        <div class="rounded-2xl border border-gold-200 bg-amber-50/60 p-4 space-y-3">
+                            <div>
+                                <p class="text-sm font-bold text-heritage-900">Organization Logo</p>
+                                <p class="text-xs text-slate-600 mt-1">Upload PNG, JPG, WEBP or SVG. Maximum size: 5 MB. The website header logo will update automatically.</p>
+                            </div>
+                            <div class="flex items-center gap-4 flex-wrap">
+                                <div class="w-20 h-20 rounded-xl border border-stone-200 bg-white flex items-center justify-center overflow-hidden">
+                                    <img id="admin-logo-preview" alt="Current organization logo preview" class="hidden max-w-full max-h-full object-contain">
+                                    <span id="admin-logo-placeholder" class="text-xs text-slate-400 text-center px-2">No logo uploaded</span>
+                                </div>
+                                <div class="flex-1 min-w-48 space-y-2">
+                                    <input type="file" id="set-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-heritage-900 file:px-3 file:py-2 file:text-white file:font-bold">
+                                    <button type="button" onclick="uploadOrganizationLogo()" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Upload &amp; Update Website Logo</button>
+                                </div>
+                            </div>
+                        </div>
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 mb-1">Organization Name</label>
@@ -1103,6 +1120,7 @@
             const orgName = siteSettings.org_name || 'Anjuman-e-Falah-o-Behbood-e-Jattan Karachi';
             const regNo = siteSettings.reg_no || 'Regd # 3324';
 
+            renderOrganizationLogoPreview(siteSettings.logo_url || '');
             document.getElementById('topbar-reg-no').textContent = regNo;
             document.getElementById('nav-org-name').textContent = orgName.replace(' Karachi', '');
             document.getElementById('nav-reg-no').textContent = `Karachi • ${regNo}`;
@@ -2090,6 +2108,56 @@
             document.getElementById('set-whatsapp').value = siteSettings.contact_whatsapp || '';
             document.getElementById('set-email').value = siteSettings.contact_email || '';
             document.getElementById('set-hours').value = siteSettings.office_hours || '';
+            renderOrganizationLogoPreview(siteSettings.logo_url || '');
+        }
+
+        function renderOrganizationLogoPreview(url) {
+            const adminImg = document.getElementById('admin-logo-preview');
+            const placeholder = document.getElementById('admin-logo-placeholder');
+            const navImg = document.getElementById('nav-logo-image');
+            const fallback = document.getElementById('nav-logo-fallback');
+            if (url) {
+                adminImg.src = url;
+                adminImg.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                navImg.src = url;
+                navImg.classList.remove('hidden');
+                fallback.classList.add('hidden');
+            } else {
+                adminImg.removeAttribute('src');
+                adminImg.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                navImg.removeAttribute('src');
+                navImg.classList.add('hidden');
+                fallback.classList.remove('hidden');
+            }
+        }
+
+        async function uploadOrganizationLogo() {
+            const input = document.getElementById('set-logo-file');
+            const file = input.files && input.files[0];
+            if (!file) return showToast('Please choose a logo image first.');
+            const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+            if (!allowed.includes(file.type)) return showToast('Please upload PNG, JPG, WEBP or SVG only.');
+            if (file.size > 5 * 1024 * 1024) return showToast('Logo must be 5 MB or smaller.');
+            const extension = ({ 'image/png':'png', 'image/jpeg':'jpg', 'image/webp':'webp', 'image/svg+xml':'svg' })[file.type];
+            const filePath = 'organization-logo.' + extension;
+            showToast('Uploading organization logo...');
+            const { error: uploadError } = await sb.storage.from('organization-branding').upload(filePath, file, {
+                cacheControl: '3600', contentType: file.type, upsert: true
+            });
+            if (uploadError) return showToast('Logo upload failed: ' + uploadError.message);
+            const { data: publicData } = sb.storage.from('organization-branding').getPublicUrl(filePath);
+            const logoUrl = publicData.publicUrl + '?v=' + Date.now();
+            const { data, error } = await sb.from('site_settings').update({
+                logo_url: logoUrl, updated_at: new Date().toISOString()
+            }).eq('id', 1).select('id').maybeSingle();
+            if (error) return showToast('Logo uploaded, but website setting could not be saved: ' + error.message);
+            if (!data) return showToast('Logo uploaded, but settings were not updated: check admin permission or settings row #1.');
+            await loadAllPublicData();
+            renderOrganizationLogoPreview(siteSettings.logo_url || logoUrl);
+            input.value = '';
+            showToast('Organization logo uploaded and website updated!');
         }
 
         async function saveAboutMission(e) {
