@@ -1220,11 +1220,12 @@
 
         function renderPublicLeadership() {
             const grid = document.getElementById('public-leadership-grid');
-            if (!leadershipList.length) {
-                grid.innerHTML = `<p class="col-span-full text-center text-slate-500">Leadership profiles will appear here once added in Admin Portal.</p>`;
+            const visibleLeadership = document.body.dataset.sitePage === 'home' ? leadershipList.filter(l => l.show_on_home) : leadershipList;
+            if (!visibleLeadership.length) {
+                grid.innerHTML = `<p class="col-span-full text-center text-slate-500">Leadership profiles will appear here once selected in Admin Portal.</p>`;
                 return;
             }
-            grid.innerHTML = leadershipList.map(l => {
+            grid.innerHTML = visibleLeadership.map(l => {
                 const fallbackAvatar = `https://placehold.co/400x400/064e3b/fbbf24?text=${encodeURIComponent(l.name.split(' ').slice(0, 2).map(n => n[0]).join(''))}`;
                 const photo = l.photo_url || fallbackAvatar;
                 return `
@@ -1346,7 +1347,8 @@
                 return;
             }
 
-            grid.innerHTML = newsList.map(n => `
+            const visibleNews = document.body.dataset.sitePage === 'home' ? newsList.slice(0, 2) : newsList;
+            grid.innerHTML = visibleNews.map(n => `
                 <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-3">
                     <span class="inline-block px-3 py-1 rounded-full bg-gold-100 text-gold-800 text-xs font-bold">${escapeHTML(n.date)}</span>
                     <h3 class="font-serif text-lg font-bold text-heritage-950">${escapeHTML(n.title)}</h3>
