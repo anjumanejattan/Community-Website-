@@ -792,7 +792,7 @@
                             </div>
                         </div>
                         <input type="hidden" id="l-existing-photo-url">
-                        <textarea id="l-bio" rows="2" placeholder="Leader introduction / message..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                        <textarea id="l-bio" rows="2" placeholder="Leader introduction / message..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea><label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="l-show-home" class="w-4 h-4 accent-heritage-800"> Show this leader on Home Page</label>
                         <div class="flex gap-3">
                             <button type="submit" id="save-leader-btn" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Save Leader</button>
                             <button type="button" onclick="resetLeaderForm()" class="px-4 py-2.5 rounded-xl bg-stone-200 text-slate-700 text-xs font-bold cursor-pointer">Clear</button>
@@ -2010,6 +2010,7 @@
             document.getElementById('l-sort').value = l.sort_order || 0;
             document.getElementById('l-existing-photo-url').value = l.photo_url || '';
             document.getElementById('l-bio').value = l.bio || '';
+            document.getElementById('l-show-home').checked = !!l.show_on_home;
         }
 
         function resetLeaderForm() {
@@ -2022,6 +2023,7 @@
             document.getElementById('l-existing-photo-url').value = '';
             document.getElementById('l-photo-file').value = '';
             document.getElementById('l-bio').value = '';
+            document.getElementById('l-show-home').checked = false;
         }
 
         async function saveLeader(e) {
@@ -2050,6 +2052,7 @@
                     urdu_role: document.getElementById('l-urdu-role').value.trim(),
                     sub_cast: document.getElementById('l-subcast').value.trim(),
                     sort_order: parseInt(document.getElementById('l-sort').value || '0', 10),
+                    show_on_home: document.getElementById('l-show-home').checked,
                     bio: document.getElementById('l-bio').value.trim(),
                     photo_url: photoUrl
                 };
@@ -2249,5 +2252,40 @@
             toastTimer = setTimeout(() => banner.classList.add('hidden'), 4500);
         }
     </script>
-</body>
+<style id="page-view-styles">
+body[data-site-page="home"] #units-section,body[data-site-page="home"] #projects,body[data-site-page="home"] #activities,body[data-site-page="home"] #membership-section{display:none!important}
+body[data-site-page="about"] #hero-section,body[data-site-page="about"] #units-section,body[data-site-page="about"] #leadership,body[data-site-page="about"] #projects,body[data-site-page="about"] #activities,body[data-site-page="about"] #news-section,body[data-site-page="about"] #membership-section{display:none!important}
+body[data-site-page="organization"] #hero-section,body[data-site-page="organization"] #about-mission,body[data-site-page="organization"] #leadership,body[data-site-page="organization"] #projects,body[data-site-page="organization"] #activities,body[data-site-page="organization"] #news-section,body[data-site-page="organization"] #membership-section{display:none!important}
+body[data-site-page="leadership"] #hero-section,body[data-site-page="leadership"] #about-mission,body[data-site-page="leadership"] #units-section,body[data-site-page="leadership"] #projects,body[data-site-page="leadership"] #activities,body[data-site-page="leadership"] #news-section,body[data-site-page="leadership"] #membership-section{display:none!important}
+body[data-site-page="projects"] #hero-section,body[data-site-page="projects"] #about-mission,body[data-site-page="projects"] #units-section,body[data-site-page="projects"] #leadership,body[data-site-page="projects"] #activities,body[data-site-page="projects"] #news-section,body[data-site-page="projects"] #membership-section{display:none!important}
+body[data-site-page="activities"] #hero-section,body[data-site-page="activities"] #about-mission,body[data-site-page="activities"] #units-section,body[data-site-page="activities"] #leadership,body[data-site-page="activities"] #projects,body[data-site-page="activities"] #news-section,body[data-site-page="activities"] #membership-section{display:none!important}
+body[data-site-page="news"] #hero-section,body[data-site-page="news"] #about-mission,body[data-site-page="news"] #units-section,body[data-site-page="news"] #leadership,body[data-site-page="news"] #projects,body[data-site-page="news"] #activities,body[data-site-page="news"] #membership-section{display:none!important}
+body[data-site-page="membership"] #hero-section,body[data-site-page="membership"] #about-mission,body[data-site-page="membership"] #units-section,body[data-site-page="membership"] #leadership,body[data-site-page="membership"] #projects,body[data-site-page="membership"] #activities,body[data-site-page="membership"] #news-section{display:none!important}
+</style>
+<script>
+(function(){
+let unitLeaders=[];
+function pageFor(h){return ({'about-mission':'about','units-section':'organization','organization':'organization','leadership':'leadership','projects':'projects','activities':'activities','news-section':'news','membership-section':'membership'})[h.replace(/^#/,'')]||'home';}
+function showPage(p,push=true){document.body.dataset.sitePage=p;if(push)history.pushState({p},'',p==='home'?location.pathname:'#'+({about:'about-mission',organization:'units-section',leadership:'leadership',projects:'projects',activities:'activities',news:'news-section',membership:'membership-section'}[p]||''));if(p==='home'){renderHomeLeaders();renderHomeNews();}else if(p==='leadership')renderPublicLeadership();else if(p==='news')renderPublicNews();window.scrollTo(0,0);}
+function renderHomeLeaders(){const grid=document.getElementById('public-leadership-grid');if(!grid)return;const keep=leadershipList;const selected=keep.filter(x=>x.show_on_home);leadershipList=selected;renderPublicLeadership();leadershipList=keep;}
+function renderHomeNews(){const grid=document.getElementById('public-news-grid');if(grid)Array.from(grid.children).forEach((x,i)=>x.style.display=i<2?'':'none');}
+function linkPage(h){return ({'#about-mission':'about','#units-section':'organization','#leadership':'leadership','#projects':'projects','#activities':'activities','#news-section':'news','#membership-section':'membership'})[h]||null;}
+function attachLinks(){document.querySelectorAll('header nav a, #mobile-menu a').forEach(a=>{const p=linkPage(a.getAttribute('href'));if(!p||a.dataset.pageBound)return;a.dataset.pageBound='1';a.addEventListener('click',e=>{e.preventDefault();if(a.closest('#mobile-menu'))toggleMobileMenu();showPage(p);});});const brand=document.querySelector('header a[href="#"]');if(brand&&!brand.dataset.pageBound){brand.dataset.pageBound='1';brand.addEventListener('click',e=>{e.preventDefault();showPage('home');});}}
+window.renderUnitLeaders=async function(){const res=await sb.from('unit_leadership').select('*').order('sort_order',{ascending:true});if(res.error){console.warn(res.error);return;}unitLeaders=res.data||[];const grid=document.getElementById('public-units-grid');if(!grid)return;grid.querySelectorAll('.unit-leaders-display').forEach(x=>x.remove());for(const card of grid.children){const name=card.querySelector('h3')?.textContent;const unit=unitsList.find(u=>u.name===name);if(!unit)continue;const rows=unitLeaders.filter(x=>x.unit_id===unit.id);if(!rows.length)continue;const el=document.createElement('div');el.className='unit-leaders-display mt-4 pt-4 border-t space-y-2';el.innerHTML='<p class="text-xs font-bold text-heritage-800">Unit Leadership</p>'+rows.map(l=>'<div class="flex items-center gap-3"><img src="'+escapeHTML(l.photo_url||'https://placehold.co/80')+'" class="w-10 h-10 rounded-full object-cover"><div><b class="text-xs">'+escapeHTML(l.name)+'</b><p class="text-xs text-slate-500">'+escapeHTML(l.role)+'</p></div></div>').join('');card.appendChild(el);}};
+window.renderAdminUnitLeaders=async function(){const res=await sb.from('unit_leadership').select('*, units(name,code)').order('sort_order',{ascending:true});if(res.error)return showToast(res.error.message);unitLeaders=res.data||[];const el=document.getElementById('admin-unit-leadership-list');if(!el)return;el.innerHTML=unitLeaders.map(l=>'<div class="bg-white p-3 rounded-xl border flex items-center justify-between gap-3"><div><b class="text-sm">'+escapeHTML(l.name)+'</b><p class="text-xs text-slate-500">'+escapeHTML(l.role)+' · '+escapeHTML(l.units?.name||'')+'</p></div><div class="flex gap-2"><button type="button" onclick="editUnitLeader(\''+l.id+'\')" class="text-xs bg-amber-100 p-2 rounded">Edit</button><button type="button" onclick="deleteUnitLeader(\''+l.id+'\')" class="text-xs bg-red-100 p-2 rounded">Delete</button></div></div>').join('')||'<p class="text-xs text-slate-500">No unit leaders added yet.</p>';};
+window.editUnitLeader=id=>{const l=unitLeaders.find(x=>x.id===id);if(!l)return;['unit','name','role','phone','bio'].forEach(k=>document.getElementById('ul-'+k).value=l[k==='unit'?'unit_id':k]||'');document.getElementById('ul-id').value=id;document.getElementById('ul-photo-existing').value=l.photo_url||'';};
+window.resetUnitLeaderForm=()=>{document.getElementById('unit-leader-form').reset();document.getElementById('ul-id').value='';document.getElementById('ul-photo-existing').value='';};
+window.saveUnitLeader=async e=>{e.preventDefault();const id=document.getElementById('ul-id').value;let photo=document.getElementById('ul-photo-existing').value;const file=document.getElementById('ul-photo').files[0];if(file){const path='unit-leader-'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'');const up=await sb.storage.from('leadership-photos').upload(path,file);if(up.error)return showToast(up.error.message);photo=sb.storage.from('leadership-photos').getPublicUrl(path).data.publicUrl;}const payload={unit_id:document.getElementById('ul-unit').value,name:document.getElementById('ul-name').value.trim(),role:document.getElementById('ul-role').value.trim(),phone:document.getElementById('ul-phone').value.trim(),bio:document.getElementById('ul-bio').value.trim(),photo_url:photo};const res=id?await sb.from('unit_leadership').update(payload).eq('id',id).select('id').maybeSingle():await sb.from('unit_leadership').insert(payload).select('id').maybeSingle();if(res.error)return showToast(res.error.message);if(!res.data)return showToast('No unit leader record saved.');resetUnitLeaderForm();await renderAdminUnitLeaders();await renderUnitLeaders();showToast('Unit leader saved.');};
+window.deleteUnitLeader=async id=>{if(!confirm('Delete this unit leader?'))return;const r=await sb.from('unit_leadership').delete().eq('id',id).select('id');if(r.error)return showToast(r.error.message);await renderAdminUnitLeaders();await renderUnitLeaders();showToast('Unit leader deleted.');};
+document.addEventListener('DOMContentLoaded',async()=>{
+const nav=document.querySelector('header nav');if(nav){const a=document.createElement('a');a.href='#units-section';a.textContent='Organization';a.className='hover:text-heritage-700 transition';nav.insertBefore(a,nav.querySelector('a[href="#leadership"]'));}
+const mobile=document.getElementById('mobile-menu');if(mobile){const a=document.createElement('a');a.href='#units-section';a.textContent='Organization';a.className='block px-3 py-2.5 rounded-xl font-semibold text-slate-700';mobile.insertBefore(a,mobile.querySelector('a[href="#leadership"]'));}
+const admin=document.getElementById('admin-tab-units');if(admin&&!document.getElementById('unit-leader-form')){const box=document.createElement('div');box.className='bg-stone-50 border rounded-2xl p-5 mt-6 space-y-3';box.innerHTML='<h3 class="font-serif text-lg font-bold text-heritage-900">Unit Leaders & Photos</h3><form id="unit-leader-form" onsubmit="saveUnitLeader(event)" class="bg-white p-4 rounded-xl grid sm:grid-cols-2 gap-3"><input type="hidden" id="ul-id"><select id="ul-unit" required class="border rounded-lg p-2 text-sm"><option value="">Select Unit</option>'+unitsList.map(u=>'<option value="'+u.id+'">'+escapeHTML(u.code+' - '+u.name)+'</option>').join('')+'</select><input id="ul-name" required placeholder="Leader name" class="border rounded-lg p-2 text-sm"><input id="ul-role" required placeholder="Designation" class="border rounded-lg p-2 text-sm"><input id="ul-phone" placeholder="Phone" class="border rounded-lg p-2 text-sm"><input id="ul-photo" type="file" accept="image/*" class="text-xs"><input type="hidden" id="ul-photo-existing"><textarea id="ul-bio" placeholder="Short introduction" class="border rounded-lg p-2 text-sm sm:col-span-2"></textarea><div class="flex gap-2 sm:col-span-2"><button class="bg-heritage-900 text-white rounded-lg px-4 py-2 text-xs">Save Unit Leader</button><button type="button" onclick="resetUnitLeaderForm()" class="bg-stone-200 rounded-lg px-4 py-2 text-xs">Clear</button></div></form><div id="admin-unit-leadership-list" class="grid md:grid-cols-2 gap-3"></div>';admin.appendChild(box);}
+attachLinks();showPage(pageFor(location.hash),false);await renderAdminUnitLeaders();await renderUnitLeaders();
+const orig=window.loadAllPublicData;if(orig&&!window.__unitLoadWrapped){window.__unitLoadWrapped=true;window.loadAllPublicData=async()=>{await orig();const sel=document.getElementById('ul-unit');if(sel){const v=sel.value;sel.innerHTML='<option value="">Select Unit</option>'+unitsList.map(u=>'<option value="'+u.id+'">'+escapeHTML(u.code+' - '+u.name)+'</option>').join('');sel.value=v;}await renderUnitLeaders();if(document.body.dataset.sitePage==='home'){renderHomeLeaders();renderHomeNews();}};}
+window.addEventListener('popstate',()=>showPage(pageFor(location.hash),false));
+});
+const oldNews=window.renderPublicNews;window.renderPublicNews=function(){oldNews();if(document.body.dataset.sitePage==='home')renderHomeNews();};
+})();
+</script></body>
 </html>
