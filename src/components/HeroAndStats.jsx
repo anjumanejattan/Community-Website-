@@ -24,40 +24,6 @@ export function HeroSection() {
               'Uniting Jatt families across Karachi under one dignified banner of brotherhood, education, healthcare, social welfare, and cultural heritage.'}
           </p>
 
-          <div className="quick-links-bar">
-            <button
-              type="button"
-              onClick={() => navigateToPage('membership', 'membership-section')}
-              className="btn btn-primary"
-              style={{ padding: '0.7rem 1.15rem', fontSize: '0.85rem' }}
-            >
-              Apply for Official Membership
-            </button>
-            <button
-              type="button"
-              onClick={() => setCertModalOpen(true)}
-              className="btn btn-secondary"
-              style={{ padding: '0.7rem 1.15rem', fontSize: '0.85rem' }}
-            >
-              Verify / Download Certificate
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateToPage('organization', 'units-section')}
-              className="btn btn-ghost-dark"
-              style={{ padding: '0.7rem 1rem', fontSize: '0.82rem' }}
-            >
-              Karachi Units ↗
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateToPage('projects', 'projects')}
-              className="btn btn-ghost-dark"
-              style={{ padding: '0.7rem 1rem', fontSize: '0.82rem' }}
-            >
-              Welfare Projects ↗
-            </button>
-          </div>
         </div>
 
         <aside className="card" style={{ padding: '1.35rem' }}>
