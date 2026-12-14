@@ -90,6 +90,11 @@ export function AdminPortalModal() {
   const [cnicVerified, setCnicVerified] = useState(false);
   const [refsVerified, setRefsVerified] = useState(false);
   const [remarks, setRemarks] = useState('');
+  const [bulkFile, setBulkFile] = useState(null);
+  const [bulkRows, setBulkRows] = useState([]);
+  const [bulkErrors, setBulkErrors] = useState([]);
+  const [bulkLoading, setBulkLoading] = useState(false);
+  const [bulkStatus, setBulkStatus] = useState('approved');
 
   const [unitForm, setUnitForm] = useState({ id: '', code: '', name: '', area: '', incharge: '', general_secretary: '', phone: '', office_address: '', sort_order: 0, description: '' });
   const [unitLeaderForm, setUnitLeaderForm] = useState({ id: '', unit_id: '', name: '', role: '', phone: '', bio: '', photo_url: '', sort_order: 0 });
@@ -455,6 +460,124 @@ export function AdminPortalModal() {
     URL.revokeObjectURL(url);
   };
 
+
+  const normalizeImportKey = (value) => String(value ?? '').trim().toLowerCase().replace(/[\\s_/-]+/g, '');
+  const importAliases = {
+    full_name: ['fullname','name'], father_name: ['fathername'], sub_cast: ['subcast','subcaste','cast'],
+    cnic: ['cnic','nationalid'], phone: ['phone','whatsapp','mobile'],
+    house_no: ['houseno','house'], street: ['street','addressline'], town_city: ['towncity','city','town'],
+    native_village: ['nativevillage','village'], native_tehsil: ['nativetehsil','tehsil'],
+    native_district: ['nativedistrict','district'], native_province: ['nativeprovince','province'],
+    ref1_name: ['reference1name','ref1name'], ref1_unit: ['reference1unit','ref1unit'],
+    ref2_name: ['reference2name','ref2name'], ref2_unit: ['reference2unit','ref2unit'],
+    assigned_unit: ['karachiunit','assignedunit','unit'], member_no: ['existingmembershipnumber','membershipnumber','memberno'],
+    approved_at: ['approvaldate','approvedat'],
+  };
+  const mapImportRow = (row) => {
+    const keys = Object.keys(row || {});
+    const find = (field) => {
+      const aliases = importAliases[field] || [normalizeImportKey(field)];
+      const key = keys.find((k) => aliases.includes(normalizeImportKey(k)));
+      return key ? String(row[key] ?? '').trim() : '';
+    };
+    return Object.fromEntries(Object.keys(importAliases).map((field) => [field, find(field)]));
+  };
+  const parseCsvRows = (text) => {
+    const lines = text.replace(/^\\uFEFF/, '').split(/\\r?\\n/).filter((line) => line.trim());
+    const parseLine = (line) => {
+      const out = []; let value = ''; let quoted = false;
+      for (let i = 0; i < line.length; i += 1) {
+        const ch = line[i];
+        if (ch === '"' && line[i + 1] === '"' && quoted) { value += '"'; i += 1; }
+        else if (ch === '"') quoted = !quoted;
+        else if (ch === ',' && !quoted) { out.push(value); value = ''; }
+        else value += ch;
+      }
+      out.push(value); return out;
+    };
+    const headers = parseLine(lines[0]).map((v) => v.trim());
+    return lines.slice(1).map((line) => Object.fromEntries(parseLine(line).map((v, i) => [headers[i], v])));
+  };
+  const previewBulkImport = async (file) => {
+    setBulkFile(file); setBulkRows([]); setBulkErrors([]);
+    if (!file) return;
+    try {
+      let rawRows;
+      if (/\\.csv$/i.test(file.name)) rawRows = parseCsvRows(await file.text());
+      else if (/\\.(xlsx|xls)$/i.test(file.name)) {
+        const XLSX = await import('xlsx');
+        const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+        rawRows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
+      } else throw new Error('Choose an Excel (.xlsx/.xls) or CSV file.');
+      const mapped = rawRows.map((row, index) => ({ ...mapImportRow(row), _row: index + 2 }));
+      const seenCnic = new Set(); const seenMemberNo = new Set(); const issues = [];
+      const existingCnic = new Set(members.map((m) => String(m.cnic || '').replace(/\\D/g, '')));
+      const existingMemberNo = new Set(members.map((m) => String(m.member_no || '').toLowerCase()));
+      mapped.forEach((row) => {
+        const rowIssues = [];
+        if (!row.full_name) rowIssues.push('Full Name is required');
+        if (!row.father_name) rowIssues.push('Father Name is required');
+        if (!row.sub_cast) rowIssues.push('Sub-cast is required');
+        const digits = row.cnic.replace(/\\D/g, '');
+        if (!/^\\d{13}$/.test(digits)) rowIssues.push('CNIC must contain 13 digits');
+        else {
+          if (existingCnic.has(digits)) rowIssues.push('CNIC already exists in database');
+          if (seenCnic.has(digits)) rowIssues.push('Duplicate CNIC within this file');
+          seenCnic.add(digits);
+        }
+        if (!row.phone) rowIssues.push('Phone / WhatsApp is required');
+        if (bulkStatus === 'approved' && !row.assigned_unit) rowIssues.push('Karachi Unit is required for approved import');
+        const unit = (siteData.units || []).find((u) => [u.code, u.name].some((v) => String(v || '').trim().toLowerCase() === row.assigned_unit.toLowerCase()));
+        if (bulkStatus === 'approved' && row.assigned_unit && !unit) rowIssues.push('Karachi Unit does not match an existing unit code or name');
+        if (row.member_no) {
+          const key = row.member_no.toLowerCase();
+          if (existingMemberNo.has(key)) rowIssues.push('Membership number already exists in database');
+          if (seenMemberNo.has(key)) rowIssues.push('Duplicate membership number within this file');
+          seenMemberNo.add(key);
+        }
+        if (rowIssues.length) issues.push({ row: row._row, issues: rowIssues });
+        row._unitId = unit?.id || null;
+        row._cnic = digits.length === 13 ? digits.replace(/^(\\d{5})(\\d{7})(\\d)$/, '$1-$2-$3') : row.cnic;
+      });
+      setBulkRows(mapped); setBulkErrors(issues);
+      showToast(`Preview ready: ${mapped.length} rows, ${issues.length} with validation issues.`);
+    } catch (err) { showToast('Import preview failed: ' + (err.message || 'Unable to read file')); }
+  };
+  const runBulkImport = async () => {
+    if (!bulkRows.length) return showToast('Choose a file and preview it first.');
+    if (bulkErrors.length) return showToast('Fix all validation and duplicate issues before importing.');
+    setBulkLoading(true);
+    try {
+      const sb = requireSupabase();
+      const payload = [];
+      for (const row of bulkRows) {
+        const { data: trackingId, error: trackingError } = await sb.rpc('next_membership_tracking_id');
+        if (trackingError) throw trackingError;
+        payload.push({
+          tracking_id: trackingId, member_no: row.member_no || null, status: bulkStatus,
+          full_name: row.full_name, father_name: row.father_name, sub_cast: row.sub_cast,
+          cnic: row._cnic, phone: row.phone,
+          house_no: row.house_no || null, street: row.street || null, town_city: row.town_city || null,
+          native_village: row.native_village || null, native_tehsil: row.native_tehsil || null,
+          native_district: row.native_district || null, native_province: row.native_province || null,
+          ref1_name: row.ref1_name || null, ref1_unit: row.ref1_unit || null,
+          ref2_name: row.ref2_name || null, ref2_unit: row.ref2_unit || null,
+          assigned_unit_id: bulkStatus === 'approved' ? row._unitId : null,
+          cnic_verified: bulkStatus === 'approved', refs_verified: bulkStatus === 'approved',
+          approved_at: bulkStatus === 'approved' ? (row.approved_at || new Date().toISOString()) : null,
+        });
+      }
+      for (let i = 0; i < payload.length; i += 100) {
+        const { error } = await sb.from('memberships').insert(payload.slice(i, i + 100));
+        if (error) throw error;
+      }
+      setBulkFile(null); setBulkRows([]); setBulkErrors([]);
+      await loadMembers();
+      showToast(`Successfully imported ${payload.length} membership records.`);
+    } catch (err) { showToast('Bulk import failed: ' + (err.message || 'Unknown error')); }
+    finally { setBulkLoading(false); }
+  };
+
   const filteredMembers = members.filter(
     (m) =>
       m.status === memberFilter &&
@@ -503,6 +626,29 @@ export function AdminPortalModal() {
         <div style={{ padding: '1.5rem' }}>
           {tab === 'memberships' && (
             <div style={{ display: 'grid', gap: '1rem' }}>
+
+              <div className="card" style={{ display: 'grid', gap: '0.8rem' }}>
+                <div>
+                  <h3 className="font-serif-display" style={{ margin: 0 }}>Bulk Membership Import</h3>
+                  <div style={{ color: 'var(--ink-muted)', fontSize: '0.8rem' }}>Upload Excel (.xlsx/.xls) or CSV. Reference details and all address fields are optional.</div>
+                </div>
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => previewBulkImport(e.target.files?.[0] || null)} />
+                  <select className="select-control" value={bulkStatus} onChange={(e) => setBulkStatus(e.target.value)}>
+                    <option value="approved">Import as Approved Members</option>
+                    <option value="pending">Import as Pending Applications</option>
+                  </select>
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                  Required: Full Name, Father Name, Sub-cast, CNIC (13 digits), Phone. For approved imports, Karachi Unit is also required.
+                  Existing Membership Number is optional; existing values are preserved, and missing numbers are assigned by the database with the AFBJ prefix.
+                </div>
+                <a href="data:text/csv;charset=utf-8,Full%20Name%2CFather%20Name%2CSub-cast%2CCNIC%2CPhone%2CHouse%20No.%2CStreet%2CTown%2FCity%2CNative%20Village%2CNative%20Tehsil%2CNative%20District%2CNative%20Province%2CReference%201%20Name%2CReference%201%20Unit%2CReference%202%20Name%2CReference%202%20Unit%2CKarachi%20Unit%2CExisting%20Membership%20Number%2CApproval%20Date%0A" download="AFBJ-membership-import-template.csv">Download CSV template</a>
+                {bulkRows.length > 0 && <div style={{ fontSize: '0.82rem' }}>Preview: <strong>{bulkRows.length}</strong> rows • <strong>{bulkErrors.length}</strong> rows need correction.</div>}
+                {bulkErrors.length > 0 && <div style={{ maxHeight: '150px', overflow: 'auto', color: '#a12b2b', fontSize: '0.78rem' }}>{bulkErrors.map((e) => <div key={e.row}>Row {e.row}: {e.issues.join('; ')}</div>)}</div>}
+                {bulkRows.length > 0 && <div style={{ overflowX: 'auto', maxHeight: '260px' }}><table style={{ width: '100%', fontSize: '0.75rem' }}><thead><tr>{['Row','Name','CNIC','Phone','Unit','Membership No.','Status'].map((h) => <th key={h} style={{ textAlign: 'left', padding: '0.35rem' }}>{h}</th>)}</tr></thead><tbody>{bulkRows.slice(0, 100).map((r) => <tr key={r._row}><td>{r._row}</td><td>{r.full_name}</td><td>{r._cnic}</td><td>{r.phone}</td><td>{r.assigned_unit || '—'}</td><td>{r.member_no || 'Auto AFBJ'}</td><td>{bulkStatus}</td></tr>)}</tbody></table>{bulkRows.length > 100 && <div>Showing first 100 rows.</div>}</div>}
+                <button type="button" className="btn btn-primary btn-compact" disabled={!bulkRows.length || bulkErrors.length > 0 || bulkLoading} onClick={runBulkImport}>{bulkLoading ? 'Importing...' : `Import ${bulkRows.length} Members`}</button>
+              </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                   {['pending', 'approved', 'rejected'].map((st) => (
