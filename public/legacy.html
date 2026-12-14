@@ -2293,7 +2293,15 @@ window.addEventListener('popstate',()=>showPage(pageFor(location.hash),false));
 });
 const oldNews=window.renderPublicNews;window.renderPublicNews=function(){oldNews();if(document.body.dataset.sitePage==='home')renderHomeNews();};
 })();
-</script><style id="professional-theme">
+</script><style id="homepage-layout-refinements">
+body[data-site-page="home"] #news-section{display:none!important}
+body[data-site-page="about"] #registry-stats{display:none!important}
+body[data-site-page="organization"] #registry-stats{display:none!important}
+body[data-site-page="projects"] #registry-stats{display:none!important}
+body[data-site-page="activities"] #registry-stats{display:none!important}
+body[data-site-page="news"] #registry-stats{display:none!important}
+body[data-site-page="membership"] #registry-stats{display:none!important}
+</style><style id="professional-theme">
 :root{--brand:#315f55;--brand-dark:#254b43;--brand-soft:#e7f0eb;--accent:#b58b50;--paper:#faf9f6;--ink:#263b36;--muted:#687a73}
 body{background:var(--paper)!important;color:var(--ink)!important}
 body.bg-stone-50{background:var(--paper)!important}
