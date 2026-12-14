@@ -758,7 +758,7 @@
                 <!-- TAB 4: ACTIVITIES & PHOTO GALLERY -->
                 <div id="admin-tab-activities" class="admin-tab-panel hidden space-y-6">
                     <form onsubmit="saveActivity(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
-                        <h3 class="font-serif text-lg font-bold text-heritage-900">Post Community Activity &amp; Photos</h3>
+                        <h3 id="activity-form-title" class="font-serif text-lg font-bold text-heritage-900">Post Community Activity &amp; Photos</h3><input type="hidden" id="act-id"><input type="hidden" id="act-existing-photos" value="[]">
                         <div class="grid sm:grid-cols-2 gap-4">
                             <input type="text" id="act-title" required placeholder="Activity / Event Title" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
                             <input type="date" id="act-date" required class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
@@ -770,7 +770,7 @@
                             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Upload Event Photos (Uploads to Supabase `activity-photos` bucket)</label>
                             <input type="file" id="act-photos-input" accept="image/*" multiple class="text-xs">
                         </div>
-                        <button type="submit" id="save-activity-btn" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Publish Activity</button>
+                        <div class="flex gap-2"><button type="submit" id="save-activity-btn" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Publish Activity</button><button type="button" onclick="resetActivityForm()" class="px-4 py-2.5 rounded-xl bg-stone-200 text-slate-700 text-xs font-bold cursor-pointer">Cancel Edit</button></div>
                     </form>
                     <div id="admin-activities-list" class="grid md:grid-cols-2 gap-4"></div>
                 </div>
@@ -823,7 +823,7 @@
                     </form>
 
                     <form onsubmit="saveProject(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
-                        <h3 class="font-serif text-lg font-bold text-heritage-900">Add Welfare Project</h3>
+                        <h3 id="project-form-title" class="font-serif text-lg font-bold text-heritage-900">Add Welfare Project</h3><input type="hidden" id="p-id">
                         <div class="grid sm:grid-cols-4 gap-4">
                             <input type="text" id="p-title" required placeholder="Project Title" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
                             <select id="p-category" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
@@ -836,7 +836,7 @@
                             <input type="text" id="p-status" value="Active" placeholder="Status" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm">
                         </div>
                         <textarea id="p-desc" rows="2" required placeholder="Project description..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Add Project</button>
+                        <button type="submit" id="save-project-btn" class="px-5 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold cursor-pointer">Add Project</button><button type="button" onclick="resetProjectForm()" class="px-4 py-2.5 rounded-xl bg-stone-200 text-slate-700 text-xs font-bold cursor-pointer">Cancel Edit</button>
                     </form>
 
                     <div id="admin-projects-list" class="grid md:grid-cols-2 gap-4"></div>
@@ -1942,47 +1942,32 @@
             `).join('');
         }
 
+        function editActivity(id) {
+            const a=activitiesList.find(x=>x.id===id);if(!a)return showToast('Activity not found.');
+            document.getElementById('act-id').value=a.id;document.getElementById('act-title').value=a.title||'';
+            document.getElementById('act-date').value=a.date||'';document.getElementById('act-category').value=a.category||'';
+            document.getElementById('act-location').value=a.location||'';document.getElementById('act-desc').value=a.description||'';
+            document.getElementById('act-existing-photos').value=JSON.stringify(a.photos||[]);
+            document.getElementById('save-activity-btn').textContent='Save Activity Changes';
+            document.getElementById('activity-form-title').textContent='Edit Community Activity';
+            document.getElementById('admin-tab-activities').querySelector('form').scrollIntoView({behavior:'smooth'});
+        }
+        function resetActivityForm(){const form=document.getElementById('admin-tab-activities').querySelector('form');form.reset();document.getElementById('act-id').value='';document.getElementById('act-existing-photos').value='[]';document.getElementById('save-activity-btn').textContent='Publish Activity';document.getElementById('activity-form-title').textContent='Post Community Activity & Photos';}
         async function saveActivity(e) {
-            e.preventDefault();
-            const btn = document.getElementById('save-activity-btn');
-            btn.disabled = true;
-            btn.textContent = 'Uploading Photos & Saving...';
-
+            e.preventDefault();const btn=document.getElementById('save-activity-btn');const id=document.getElementById('act-id').value;
+            btn.disabled=true;btn.textContent='Uploading Photos & Saving...';
             try {
-                const files = Array.from(document.getElementById('act-photos-input').files || []);
-                const photoUrls = [];
-
-                for (const file of files) {
-                    const ext = file.name.split('.').pop() || 'jpg';
-                    const filePath = `event-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
-                    const { error: upErr } = await sb.storage.from('activity-photos').upload(filePath, file);
-                    if (upErr) throw upErr;
-                    const { data: pub } = sb.storage.from('activity-photos').getPublicUrl(filePath);
-                    if (pub?.publicUrl) photoUrls.push(pub.publicUrl);
+                const photos=JSON.parse(document.getElementById('act-existing-photos').value||'[]');
+                for(const file of Array.from(document.getElementById('act-photos-input').files||[])){
+                    const ext=file.name.split('.').pop()||'jpg';const path=`event-${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+                    const {error}=await sb.storage.from('activity-photos').upload(path,file);if(error)throw error;
+                    const {data}=sb.storage.from('activity-photos').getPublicUrl(path);if(data?.publicUrl)photos.push(data.publicUrl);
                 }
-
-                const payload = {
-                    title: document.getElementById('act-title').value.trim(),
-                    date: document.getElementById('act-date').value,
-                    category: document.getElementById('act-category').value.trim(),
-                    location: document.getElementById('act-location').value.trim(),
-                    description: document.getElementById('act-desc').value.trim(),
-                    photos: photoUrls
-                };
-
-                const { error } = await sb.from('activities').insert([payload]);
-                if (error) throw error;
-
-                e.target.reset();
-                await loadAllPublicData();
-                renderAdminActivities();
-                showToast('Activity & photos published!');
-            } catch (err) {
-                showToast('Activity upload error: ' + err.message);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Publish Activity';
-            }
+                const payload={title:document.getElementById('act-title').value.trim(),date:document.getElementById('act-date').value,category:document.getElementById('act-category').value.trim(),location:document.getElementById('act-location').value.trim(),description:document.getElementById('act-desc').value.trim(),photos};
+                const res=id?await sb.from('activities').update(payload).eq('id',id).select('id').maybeSingle():await sb.from('activities').insert([payload]).select('id').maybeSingle();
+                if(res.error)throw res.error;if(!res.data)throw new Error('No activity row was saved; check admin permissions.');
+                resetActivityForm();await loadAllPublicData();renderAdminActivities();showToast(id?'Activity changes saved; existing photos retained.':'Activity & photos published!');
+            }catch(err){showToast('Activity save error: '+err.message);}finally{btn.disabled=false;btn.textContent='Publish Activity';}
         }
 
         async function deleteActivity(id) {
