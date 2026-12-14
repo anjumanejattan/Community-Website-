@@ -1848,9 +1848,30 @@
             showToast('Karachi Unit saved to Supabase!');
         }
 
+        // Safely remove files uploaded to a public Supabase Storage bucket.
+        // Only paths belonging to the specified bucket are accepted.
+        async function removePublicStorageFiles(bucket, urls) {
+            const marker = `/storage/v1/object/public/${bucket}/`;
+            const paths = [...new Set((urls || []).filter(Boolean).map((url) => {
+                try {
+                    const parsed = new URL(url);
+                    const index = parsed.pathname.indexOf(marker);
+                    if (index < 0) return null;
+                    return decodeURIComponent(parsed.pathname.slice(index + marker.length));
+                } catch (_) {
+                    return null;
+                }
+            }).filter(Boolean))];
+            if (!paths.length) return null;
+            const { error } = await sb.storage.from(bucket).remove(paths);
+            return error || null;
+        }
+
         async function deleteUnit(id) {
-            const { error } = await sb.from('units').delete().eq('id', id);
-            if (error) return showToast('Delete failed: ' + error.message);
+            if (!confirm('Delete this unit permanently? This cannot be undone.')) return;
+            const { data, error } = await sb.from('units').delete().eq('id', id).select('id');
+            if (error) return showToast('Unit deletion failed: ' + error.message);
+            if (!data?.length) return showToast('Unit was not deleted: check admin permission or whether the unit still exists.');
             await loadAllPublicData();
             renderAdminUnits();
             showToast('Unit deleted.');
@@ -1887,6 +1908,7 @@
         }
 
         async function deleteNews(id) {
+            if (!confirm('Delete this news item permanently? This cannot be undone.')) return;
             const { data, error } = await sb.from('news').delete().eq('id', id).select('id');
             if (error) return showToast('News deletion failed: ' + error.message);
             if (!data?.length) return showToast('News was not deleted: check admin permission or whether the item still exists.');
@@ -1952,12 +1974,16 @@
         }
 
         async function deleteActivity(id) {
-            const { data, error } = await sb.from('activities').delete().eq('id', id).select('id');
+            if (!confirm('Delete this activity permanently, including its uploaded photos? This cannot be undone.')) return;
+            const { data, error } = await sb.from('activities').delete().eq('id', id).select('id, photos');
             if (error) return showToast('Activity deletion failed: ' + error.message);
             if (!data?.length) return showToast('Activity was not deleted: check admin permission or whether the item still exists.');
+            const storageError = await removePublicStorageFiles('activity-photos', data.flatMap(row => row.photos || []));
             await loadAllPublicData();
             renderAdminActivities();
-            showToast('Activity deleted.');
+            showToast(storageError
+                ? 'Activity deleted from the database, but photo cleanup failed: ' + storageError.message
+                : 'Activity and its uploaded photos deleted.');
         }
 
         // --- TAB 5: LEADERSHIP & PORTRAIT BUCKET UPLOAD ---
@@ -2049,12 +2075,16 @@
         }
 
         async function deleteLeader(id) {
-            const { data, error } = await sb.from('leadership').delete().eq('id', id).select('id');
+            if (!confirm('Delete this leadership profile permanently, including its uploaded portrait? This cannot be undone.')) return;
+            const { data, error } = await sb.from('leadership').delete().eq('id', id).select('id, photo_url');
             if (error) return showToast('Leader deletion failed: ' + error.message);
             if (!data?.length) return showToast('Leader was not deleted: check admin permission or whether the profile still exists.');
+            const storageError = await removePublicStorageFiles('leadership-photos', data.map(row => row.photo_url));
             await loadAllPublicData();
             renderAdminLeadership();
-            showToast('Leader removed.');
+            showToast(storageError
+                ? 'Leader deleted from the database, but portrait cleanup failed: ' + storageError.message
+                : 'Leader and uploaded portrait deleted.');
         }
 
         // --- TAB 6 & 7: PROJECTS, ABOUT/MISSION & IDENTITY SETTINGS ---
@@ -2088,6 +2118,7 @@
         }
 
         async function deleteProject(id) {
+            if (!confirm('Delete this project permanently? This cannot be undone.')) return;
             const { data, error } = await sb.from('projects').delete().eq('id', id).select('id');
             if (error) return showToast('Project deletion failed: ' + error.message);
             if (!data?.length) return showToast('Project was not deleted: check admin permission or whether the item still exists.');
