@@ -1701,7 +1701,7 @@
 
             const unitSelect = document.getElementById('vm-assigned-unit');
             unitSelect.innerHTML = `<option value="">-- Select Official Karachi Unit --</option>` +
-                unitsList.map(u => `<option value="${u.id}" ${m.assigned_unit_id === u.id ? 'selected' : ''}>${escapeHTML(u.code)} - ${escapeHTML(u.name)}</option>`).join('');
+                unitsList.map(u => { const heads=(unitLeaders||[]).filter(l=>l.unit_id===u.id).map(l=>l.name+' ('+l.role+')'); const headLabel=heads.length?heads.join(', '):(u.incharge||'Head not assigned'); return `<option value="${u.id}" ${m.assigned_unit_id === u.id ? 'selected' : ''}>${escapeHTML(u.code)} - ${escapeHTML(u.name)} · ${escapeHTML(headLabel)}</option>`; }).join('');
 
             const waBox = document.getElementById('vm-whatsapp-box');
             if (m.status === 'approved' && m.member_no) {
