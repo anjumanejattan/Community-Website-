@@ -126,12 +126,12 @@
 
                 <!-- Desktop Navigation -->
                 <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-700">
-                    <a href="#about-mission" class="hover:text-heritage-700 transition">About &amp; Mission</a>
-                    <a id="nav-units-link" href="#units-section" class="hover:text-heritage-700 transition">Karachi Units</a>
-                    <a href="#leadership" class="hover:text-heritage-700 transition">Leadership</a>
-                    <a href="#projects" class="hover:text-heritage-700 transition">Projects</a>
-                    <a href="#activities" class="hover:text-heritage-700 transition">Activities</a>
-                    <a href="#news-section" class="hover:text-heritage-700 transition">News</a>
+                    <a data-nav-section="about-mission" href="#about-mission" class="hover:text-heritage-700 transition">About &amp; Mission</a>
+                    <a data-nav-section="units-section" id="nav-units-link" href="#units-section" class="hover:text-heritage-700 transition">Karachi Units</a>
+                    <a data-nav-section="leadership" href="#leadership" class="hover:text-heritage-700 transition">Leadership</a>
+                    <a data-nav-section="projects" href="#projects" class="hover:text-heritage-700 transition">Projects</a>
+                    <a data-nav-section="activities" href="#activities" class="hover:text-heritage-700 transition">Activities</a>
+                    <a data-nav-section="news-section" href="#news-section" class="hover:text-heritage-700 transition">News</a>
                     <a href="#membership-section" class="px-3.5 py-2 rounded-xl bg-heritage-900 text-white hover:bg-heritage-800 transition shadow-sm">Apply Membership</a>
                     <button onclick="openCertificateModal()" class="px-3.5 py-2 rounded-xl bg-gold-100 text-gold-800 border border-gold-300 hover:bg-gold-200 transition cursor-pointer">
                         Certificate Portal
@@ -155,12 +155,12 @@
 
         <!-- Mobile Drawer -->
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-stone-200 px-4 py-4 space-y-2 shadow-lg">
-            <a href="#about-mission" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">About &amp; Mission</a>
-            <a id="mobile-units-link" href="#units-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Karachi Units</a>
-            <a href="#leadership" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Leadership</a>
-            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Projects</a>
-            <a href="#activities" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Activities</a>
-            <a href="#news-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">News &amp; Circulars</a>
+            <a data-nav-section="about-mission" href="#about-mission" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">About &amp; Mission</a>
+            <a data-nav-section="units-section" id="mobile-units-link" href="#units-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Karachi Units</a>
+            <a data-nav-section="leadership" href="#leadership" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Leadership</a>
+            <a data-nav-section="projects" href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Projects</a>
+            <a data-nav-section="activities" href="#activities" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">Activities</a>
+            <a data-nav-section="news-section" href="#news-section" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-stone-100">News &amp; Circulars</a>
             <a href="#membership-section" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-xl font-bold text-center bg-heritage-900 text-white">Apply for Membership</a>
         </div>
     </header>
@@ -856,6 +856,21 @@
 
                 <!-- TAB 7: CONTACT & IDENTITY SETTINGS -->
                 <div id="admin-tab-settings" class="admin-tab-panel hidden">
+                    <form onsubmit="saveNavigationOrder(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4 max-w-3xl mb-6">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-heritage-900">Website Navigation Order</h3>
+                            <p class="text-xs text-slate-600 mt-1">Choose the position number for each section link. Use each number once. The desktop and mobile menus will update together.</p>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <label class="flex items-center justify-between gap-3 rounded-xl border border-stone-200 p-3 text-sm font-semibold text-slate-700">About &amp; Mission <input id="nav-order-about-mission" type="number" min="1" max="6" required class="w-16 rounded-lg border border-stone-300 px-2 py-2 text-center"></label>
+                            <label class="flex items-center justify-between gap-3 rounded-xl border border-stone-200 p-3 text-sm font-semibold text-slate-700">Karachi Units <input id="nav-order-units-section" type="number" min="1" max="6" required class="w-16 rounded-lg border border-stone-300 px-2 py-2 text-center"></label>
+                            <label class="flex items-center justify-between gap-3 rounded-xl border border-stone-200 p-3 text-sm font-semibold text-slate-700">Leadership <input id="nav-order-leadership" type="number" min="1" max="6" required class="w-16 rounded-lg border border-stone-300 px-2 py-2 text-center"></label>
+                            <label class="flex items-center justify-between gap-3 rounded-xl border border-stone-200 p-3 text-sm font-semibold text-slate-700">Projects <input id="nav-order-projects" type="number" min="1" max="6" required class="w-16 rounded-lg border border-stone-300 px-2 py-2 text-center"></label>
+                            <label class="flex items-center justify-between gap-3 rounded-xl border border-stone-200 p-3 text-sm font-semibold text-slate-700">Activities <input id="nav-order-activities" type="number" min="1" max="6" required class="w-16 rounded-lg border border-stone-300 px-2 py-2 text-center"></label>
+                            <label class="flex items-center justify-between gap-3 rounded-xl border border-stone-200 p-3 text-sm font-semibold text-slate-700">News <input id="nav-order-news-section" type="number" min="1" max="6" required class="w-16 rounded-lg border border-stone-300 px-2 py-2 text-center"></label>
+                        </div>
+                        <button type="submit" class="px-4 py-2.5 rounded-md bg-[#365e62] text-white text-xs font-bold">Save Navigation Order</button>
+                    </form>
                     <form onsubmit="saveIdentityContact(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4 max-w-3xl">
                         <h3 class="font-serif text-lg font-bold text-heritage-900">Organization Identity &amp; Secretariat Contact</h3>
                         <div class="rounded-2xl border border-gold-200 bg-amber-50/60 p-4 space-y-3">
@@ -1153,6 +1168,7 @@
             document.getElementById('units-section').classList.toggle('hidden', !showUnits);
             document.getElementById('nav-units-link').classList.toggle('hidden', !showUnits);
             document.getElementById('mobile-units-link').classList.toggle('hidden', !showUnits);
+            applyNavigationOrder();
 
             // Footer Contact
             document.getElementById('footer-org-name').textContent = orgName;
@@ -2128,6 +2144,54 @@
             showToast('Project deleted.');
         }
 
+        const DEFAULT_NAVIGATION_ORDER = ['about-mission', 'units-section', 'leadership', 'projects', 'activities', 'news-section'];
+
+        function getNavigationOrder() {
+            const saved = Array.isArray(siteSettings.nav_section_order) ? siteSettings.nav_section_order : [];
+            const valid = saved.filter(id => DEFAULT_NAVIGATION_ORDER.includes(id));
+            return [...valid, ...DEFAULT_NAVIGATION_ORDER.filter(id => !valid.includes(id))];
+        }
+
+        function applyNavigationOrder() {
+            const order = getNavigationOrder();
+            const desktop = document.querySelector('header nav.hidden.xl\\:flex');
+            const mobile = document.getElementById('mobile-menu');
+            [desktop, mobile].forEach(container => {
+                if (!container) return;
+                const cta = container.querySelector('a[href="#membership-section"]');
+                order.forEach(id => {
+                    const link = container.querySelector('[data-nav-section="' + id + '"]');
+                    if (link && (!id.includes('units') || siteSettings.show_units_section !== false)) {
+                        if (cta) container.insertBefore(link, cta);
+                        else container.appendChild(link);
+                    }
+                });
+            });
+        }
+
+        async function saveNavigationOrder(event) {
+            event.preventDefault();
+            const fields = DEFAULT_NAVIGATION_ORDER.map(id => ({
+                id,
+                position: Number(document.getElementById('nav-order-' + id).value)
+            }));
+            const positions = fields.map(x => x.position);
+            if (positions.some(n => !Number.isInteger(n) || n < 1 || n > 6) || new Set(positions).size !== 6) {
+                return showToast('Please assign a unique position from 1 to 6 to every section.');
+            }
+            const order = fields.sort((a, b) => a.position - b.position).map(x => x.id);
+            const { data, error } = await sb.from('site_settings').update({
+                nav_section_order: order,
+                updated_at: new Date().toISOString()
+            }).eq('id', 1).select('id').maybeSingle();
+            if (error) return showToast('Navigation order could not be saved: ' + error.message);
+            if (!data) return showToast('Navigation order was not saved: check admin permission and settings row #1.');
+            siteSettings.nav_section_order = order;
+            applyNavigationOrder();
+            populateAdminSettingsForms();
+            showToast('Website navigation order saved.');
+        }
+
         function populateAdminSettingsForms() {
             document.getElementById('set-hero-subtitle').value = siteSettings.hero_subtitle || '';
             document.getElementById('set-about-text').value = siteSettings.about_text || '';
@@ -2140,6 +2204,11 @@
             document.getElementById('set-whatsapp').value = siteSettings.contact_whatsapp || '';
             document.getElementById('set-email').value = siteSettings.contact_email || '';
             document.getElementById('set-hours').value = siteSettings.office_hours || '';
+            const navOrder = getNavigationOrder();
+            navOrder.forEach((sectionId, index) => {
+                const field = document.getElementById('nav-order-' + sectionId);
+                if (field) field.value = index + 1;
+            });
             renderOrganizationLogoPreview(siteSettings.logo_url || '');
         }
 
@@ -2619,5 +2688,116 @@ header .flex.xl\:hidden button[onclick="openAdminPortal()"]{background:#f1f5ef!i
 header .flex.xl\:hidden{gap:6px!important}
 header .flex.xl\:hidden button[onclick="openCertificateModal()"],header .flex.xl\:hidden button[onclick="openAdminPortal()"]{padding:8px 9px!important;font-size:9px!important;letter-spacing:0!important}
 }
+</style><style id="institutional-theme-v6">
+:root{--afj-paper:#f7f8f6;--afj-white:#fff;--afj-ink:#24363b;--afj-heading:#2d454b;--afj-body:#53656a;--afj-muted:#78878a;--afj-teal:#416c70;--afj-teal-dark:#31575b;--afj-teal-pale:#eaf1f0;--afj-copper:#a66f52;--afj-line:#dfe6e4;--afj-footer:#e9efed}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body,body.bg-stone-50{background:var(--afj-paper)!important;color:var(--afj-body)!important;font-family:'Plus Jakarta Sans',Arial,sans-serif!important;font-size:15px!important;line-height:1.75!important;-webkit-font-smoothing:antialiased}
+body *{box-sizing:border-box}
+h1,h2,h3,h4,h5,h6{color:var(--afj-heading)!important;letter-spacing:-.025em}
+p{color:var(--afj-body)}
+section{color:var(--afj-body)}
+section [class~="text-slate-900"],section [class~="text-gray-900"],section [class~="text-stone-900"],section [class~="text-heritage-950"],section [class~="text-heritage-900"]{color:var(--afj-ink)!important}
+section [class~="text-slate-800"],section [class~="text-gray-800"],section [class~="text-stone-800"]{color:#3f555a!important}
+section [class~="text-slate-700"],section [class~="text-gray-700"],section [class~="text-stone-700"]{color:#4d6267!important}
+section [class~="text-slate-600"],section [class~="text-gray-600"],section [class~="text-stone-600"]{color:#596c70!important}
+section [class~="text-slate-500"],section [class~="text-gray-500"],section [class~="text-stone-500"]{color:#718084!important}
+section [class~="text-amber-300"],section [class~="text-amber-400"],section [class~="text-gold-700"],section [class~="text-gold-800"]{color:var(--afj-copper)!important}
+section [class~="text-emerald-100"],section [class~="text-emerald-200"]{color:#657c7e!important}
+section [class~="text-white"]{color:#fff!important}
+header.sticky{background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--afj-line)!important;box-shadow:0 2px 12px rgba(36,54,59,.045)!important;backdrop-filter:blur(14px)}
+header.sticky>div{max-width:1440px!important}
+header.sticky .h-20{height:76px!important}
+#nav-logo-frame{width:48px!important;height:48px!important;border:1px solid #dce5e2!important;border-radius:50%!important;background:#f4f7f5!important;box-shadow:none!important}
+#nav-org-name{font-family:'Playfair Display',Georgia,serif!important;font-size:14px!important;font-weight:700!important;color:#2b4146!important}
+#nav-reg-no{font-size:9px!important;letter-spacing:.13em!important;color:#a16f53!important}
+header nav{gap:clamp(8px,.9vw,14px)!important;font-size:10px!important;letter-spacing:.025em!important}
+header nav a[data-nav-section]{color:#506469!important;font-weight:700!important;padding:8px 0!important;white-space:nowrap}
+header nav a[data-nav-section]:hover{color:var(--afj-teal)!important}
+header nav a[href="#membership-section"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:0 11px!important;background:var(--afj-teal)!important;color:#fff!important;border:1px solid var(--afj-teal)!important;border-radius:4px!important;font-size:9px!important;font-weight:800!important;letter-spacing:.045em!important;text-transform:uppercase!important;box-shadow:none!important;white-space:nowrap!important}
+header nav a[href="#membership-section"]:hover{background:var(--afj-teal-dark)!important;transform:none!important}
+header nav button[onclick="openCertificateModal()"],header nav #nav-admin-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:34px!important;padding:0 10px!important;border-radius:4px!important;font-size:9px!important;font-weight:750!important;letter-spacing:.025em!important;white-space:nowrap!important;box-shadow:none!important}
+header nav button[onclick="openCertificateModal()"]{background:#fff!important;color:#4e696b!important;border:1px solid #cbd9d7!important}
+header nav button[onclick="openCertificateModal()"]:hover{background:#eef4f2!important}
+header nav #nav-admin-btn{background:#edf2f0!important;color:#4e6265!important;border:1px solid #d8e2df!important}
+header nav #nav-admin-btn svg{width:12px!important;height:12px!important;color:#678184!important}
+header nav #nav-admin-btn:hover{background:#e4ece9!important}
+header .flex.xl\:hidden button[onclick="openCertificateModal()"],header .flex.xl\:hidden button[onclick="openAdminPortal()"]{min-height:30px!important;padding:6px 8px!important;border-radius:4px!important;font-size:9px!important;font-weight:750!important;box-shadow:none!important}
+header .flex.xl\:hidden button[onclick="openCertificateModal()"]{background:#fff!important;color:#4e696b!important;border:1px solid #cbd9d7!important}
+header .flex.xl\:hidden button[onclick="openAdminPortal()"]{background:#edf2f0!important;color:#4e6265!important;border:1px solid #d8e2df!important}
+#mobile-menu{background:#fff!important;border-color:var(--afj-line)!important;box-shadow:0 12px 28px rgba(36,54,59,.08)!important}
+#mobile-menu a[data-nav-section]{color:#506469!important;border-radius:3px!important;font-size:12px!important;padding:9px 11px!important}
+#mobile-menu a[data-nav-section]:hover{background:#edf3f1!important}
+#mobile-menu a[href="#membership-section"]{background:var(--afj-teal)!important;color:#fff!important;border-radius:4px!important;font-size:10px!important;letter-spacing:.07em!important;text-transform:uppercase!important;padding:10px!important}
+#hero-section{background:linear-gradient(118deg,#edf3f1 0%,#f8f9f7 57%,#f4eee8 100%)!important;border-bottom:1px solid var(--afj-line)!important;color:var(--afj-ink)!important}
+#hero-section:before,#hero-section:after{opacity:.025!important}
+#hero-section>.max-w-7xl{max-width:1320px!important;padding-top:clamp(54px,6.5vw,86px)!important;padding-bottom:clamp(36px,4vw,54px)!important}
+#hero-section .grid{gap:clamp(30px,4.5vw,68px)!important;align-items:center!important}
+#hero-org-title{font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(40px,5vw,66px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:#263e43!important}
+#hero-urdu-tagline{color:#a16f53!important;font-size:clamp(20px,2.2vw,27px)!important}
+#hero-subtitle{color:#586c70!important;font-size:15px!important;line-height:1.9!important}
+#hero-reg-badge{color:#587477!important;font-size:10px!important;letter-spacing:.1em!important}
+#hero-section .inline-flex.rounded-full{background:#e7efec!important;border:1px solid #d4e0dc!important;color:#587477!important;border-radius:3px!important}
+#hero-section .inline-flex.rounded-full .w-2{background:#a16f53!important}
+#hero-section a[href="#membership-section"]{background:var(--afj-teal)!important;border:1px solid var(--afj-teal)!important;border-radius:4px!important;box-shadow:none!important;font-size:10px!important;padding:11px 16px!important}
+#hero-section button[onclick="openCertificateModal()"]{background:#fff!important;color:#46676a!important;border:1px solid #cbd9d7!important;border-radius:4px!important;font-size:10px!important;padding:11px 15px!important}
+.hero-news-panel{background:#fff!important;border:1px solid var(--afj-line)!important;border-radius:5px!important;box-shadow:0 10px 30px rgba(36,54,59,.045)!important}
+.hero-news-panel .hero-eyebrow,.hero-news-date{color:#a16f53!important}
+.hero-news-panel .hero-heading,.hero-news-title{color:#2d454b!important}
+.hero-news-item{border-left-color:#c99b7d!important}
+.hero-news-summary{color:#68797c!important}
+.hero-news-link{color:#416c70!important;border-color:#dfe6e4!important}
+.hero-quick-access{border-color:#dfe6e4!important}
+.hero-quick-label{color:#a16f53!important}
+.hero-quick-access a{color:#52696d!important;border-color:#dfe6e4!important;font-size:10px!important}
+.hero-quick-access a:hover{color:#a16f53!important}
+#about-mission,#units-section,#leadership,#activities,#news-section{padding:clamp(58px,6.5vw,88px) 0!important}
+#about-mission{background:#fff!important}
+#units-section,#news-section{background:#eef3f1!important;border-color:#dfe6e4!important}
+#leadership,#activities{background:#f8f9f7!important}
+#about-mission h2,#leadership h2,#activities h2,#units-section h2,#news-section h2,#projects h2{font-family:'Playfair Display',Georgia,serif!important;color:#2d454b!important;font-size:clamp(31px,3.2vw,43px)!important;font-weight:600!important;line-height:1.2!important}
+#about-mission>.grid>div,#public-units-grid>div,#public-news-grid>div,.leader-card,.programme-card,#public-activities-grid>div{background:#fff!important;border:1px solid var(--afj-line)!important;border-radius:5px!important;box-shadow:none!important}
+#about-mission>.grid>div:nth-child(2){background:#f3f6f4!important}
+#about-mission>.grid>div .w-12{background:#e7efec!important;color:#416c70!important}
+#about-mission>.grid>div h3,#public-units-grid h3,.leader-details h3,.programme-card h3,#public-news-grid h3{color:#2d454b!important}
+#about-mission>.grid>div p,#public-units-grid p,.leader-bio,.programme-card>p,#public-news-grid p{color:#596c70!important}
+#about-mission>.grid>div:nth-child(2),#projects{background:#edf3f1!important}
+#units-section .flex span,#about-mission>.text-center span,#leadership>.text-center span,#activities>.text-center span,#news-section .mb-10 span{color:#a16f53!important;border-color:#bd8b6b!important}
+#public-leadership-grid{gap:18px!important}
+.leader-photo{background:#eaf0ed!important}
+.leader-role,.programme-category,.programme-impact span{color:#a16f53!important}
+.leader-subcast{background:#f1f5f2!important;color:#637678!important;border-color:#e2e9e5!important}
+#registry-stats{background:#fff!important;border-color:#dfe6e4!important}
+.registry-heading,.registry-stat p:first-child{color:#416c70!important}
+.registry-eyebrow{color:#a16f53!important}
+.registry-verified{background:#eaf2ee!important;color:#4c7060!important;border-color:#dce8e0!important}
+.registry-stat{border-color:#e1e8e4!important}
+.registry-stat p:last-child,.registry-muted{color:#718084!important}
+#projects{background:#eaf1ef!important;border-block:1px solid #dfe6e4!important}
+#projects h2{color:#2d454b!important}
+#projects p{color:#596c70!important}
+#projects .proj-filter-btn{background:#fff!important;color:#4e696b!important;border:1px solid #d5e0dc!important;border-radius:4px!important}
+#projects .proj-filter-btn.bg-amber-500{background:#416c70!important;color:#fff!important;border-color:#416c70!important}
+.programme-status{background:#edf4f0!important;color:#53715e!important}
+.programme-impact{border-color:#e2e9e5!important}
+.programme-impact strong{color:#416c70!important}
+#public-activities-grid>div>div:first-child{background:#edf2ef!important}
+#membership-section>div{border-radius:6px!important;box-shadow:0 12px 34px rgba(36,54,59,.06)!important}
+#membership-section>div>div:first-child{background:#416c70!important;border:0!important}
+#membership-section h2{color:#fff!important}
+#membership-section input,#membership-section select,#membership-section textarea{border-radius:4px!important;border-color:#d8e2df!important}
+#membership-section button[type="submit"]{background:#416c70!important;border-radius:4px!important}
+footer{background:var(--afj-footer)!important;color:#586b6e!important;border:0!important;border-top:1px solid #d7e1dd!important}
+footer .max-w-7xl{max-width:1320px!important}
+footer h3,footer h4{font-family:'Playfair Display',Georgia,serif!important;color:#2d454b!important}
+footer p,footer a,footer button{color:#596d70!important}
+footer #footer-reg-no{color:#a16f53!important}
+footer h4{font-family:'Plus Jakarta Sans',Arial,sans-serif!important;color:#416c70!important;letter-spacing:.12em!important}
+footer .text-white,footer .text-emerald-100,footer .text-emerald-200\/80,footer .text-emerald-300\/70,footer .text-amber-300,footer .text-amber-400{color:#596d70!important}
+footer .border-t{border-color:#d7e1dd!important}
+footer a:hover,footer button:hover{color:#a16f53!important}
+footer .border-t{background:#e3ebe7!important}
+.empty-state{background:#fff!important;border-color:var(--afj-line)!important;color:#66777a!important}
+@media(max-width:1279px){header nav{gap:9px!important}header nav a[data-nav-section]{font-size:9px!important}#hero-section .grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:767px){header.sticky .h-20{height:66px!important}#nav-org-name{font-size:11px!important}#nav-reg-no{font-size:8px!important}header .flex.xl\:hidden{gap:5px!important}#hero-section>.max-w-7xl{padding:45px 20px 24px!important}#hero-org-title{font-size:clamp(35px,9vw,47px)!important}#hero-subtitle{font-size:14px!important}.hero-quick-access{grid-template-columns:1fr 1fr!important}#public-leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.leader-photo{height:205px!important}.leader-details{padding:13px!important}.leader-details h3{font-size:16px!important}#public-news-grid{grid-template-columns:1fr!important}footer .max-w-7xl{padding:38px 20px!important}}
 </style></body>
 </html>
