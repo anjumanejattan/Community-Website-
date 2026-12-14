@@ -1655,12 +1655,24 @@
                         ${m.units?.name ? `<p class="text-heritage-800 font-extrabold">Assigned Unit: ${escapeHTML(m.units.name)}</p>` : ''}
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="openVerifyMemberModal('${m.id}')" class="px-4 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold hover:bg-heritage-800 cursor-pointer">
+                        <button onclick="editMembership('${m.id}')" class="px-3 py-2.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">Edit Details</button><button onclick="openVerifyMemberModal('${m.id}')" class="px-4 py-2.5 rounded-xl bg-heritage-900 text-white text-xs font-bold hover:bg-heritage-800 cursor-pointer">
                             ${m.status === 'pending' ? 'Verify & Assign Unit' : 'Manage / WhatsApp Link'}
                         </button>
                     </div>
                 </div>
             `).join('');
+        }
+
+        async function editMembership(id) {
+            const m=adminMembersList.find(x=>x.id===id); if(!m)return showToast('Membership not found.');
+            const fields=[['Full name','full_name'],["Father's name",'father_name'],['Sub-cast','sub_cast'],['CNIC','cnic'],['Phone','phone'],['House number','house_no'],['Street','street'],['Town / City','town_city'],['Native village','native_village'],['Native tehsil','native_tehsil'],['Native district','native_district'],['Native province','native_province'],['Reference 1 name','ref1_name'],['Reference 1 unit','ref1_unit'],['Reference 2 name','ref2_name'],['Reference 2 unit','ref2_unit']];
+            const changes={}; for(const [label,key] of fields){const v=prompt('Edit '+label+' (Cancel stops editing):',m[key]||'');if(v===null)break;changes[key]=v.trim();}
+            if(!Object.keys(changes).length)return;
+            const {data,error}=await sb.from('memberships').update(changes).eq('id',id).select('id').maybeSingle();
+            if(error)return showToast('Membership update failed: '+error.message);if(!data)return showToast('Membership was not updated; check admin permission.');
+            const refreshed=await sb.from('memberships').select('*, units(name, code)').eq('id',id).maybeSingle();
+            if(refreshed.error)return showToast('Saved, but refresh failed: '+refreshed.error.message);
+            adminMembersList=adminMembersList.map(x=>x.id===id?refreshed.data:x);renderAdminMembers();showToast('Membership details updated.');
         }
 
         function openVerifyMemberModal(memberId) {
@@ -1885,26 +1897,26 @@
                         <span class="font-bold text-gold-700">${escapeHTML(n.date)}</span> ${n.is_ticker ? '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">Ticker</span>' : ''}
                         <p class="font-bold text-slate-900 text-sm">${escapeHTML(n.title)}</p>
                     </div>
-                    <button onclick="deleteNews('${n.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5"><button onclick="editNews('${n.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">Edit</button><button onclick="deleteNews('${n.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button></div>
                 </div>
             `).join('');
         }
 
+        function editNews(id) {
+            const n = newsList.find(x => x.id === id); if (!n) return;
+            document.getElementById('n-id').value=n.id; document.getElementById('n-title').value=n.title||'';
+            document.getElementById('n-title-urdu').value=n.title_urdu||''; document.getElementById('n-date').value=n.date||'';
+            document.getElementById('n-ticker').checked=!!n.is_ticker; document.getElementById('n-summary').value=n.summary||'';
+            document.getElementById('save-news-btn').textContent='Save News Changes';
+            document.getElementById('admin-tab-news').querySelector('form').scrollIntoView({behavior:'smooth'});
+        }
+        function resetNewsForm(){const f=document.getElementById('admin-tab-news').querySelector('form');f.reset();document.getElementById('n-id').value='';document.getElementById('save-news-btn').textContent='Publish News';}
         async function saveNews(e) {
-            e.preventDefault();
-            const payload = {
-                title: document.getElementById('n-title').value.trim(),
-                title_urdu: document.getElementById('n-title-urdu').value.trim(),
-                date: document.getElementById('n-date').value,
-                is_ticker: document.getElementById('n-ticker').checked,
-                summary: document.getElementById('n-summary').value.trim()
-            };
-            const { error } = await sb.from('news').insert([payload]);
-            if (error) return showToast('Error: ' + error.message);
-            e.target.reset();
-            await loadAllPublicData();
-            renderAdminNews();
-            showToast('News published to Supabase!');
+            e.preventDefault(); const id=document.getElementById('n-id').value;
+            const payload={title:document.getElementById('n-title').value.trim(),title_urdu:document.getElementById('n-title-urdu').value.trim(),date:document.getElementById('n-date').value,is_ticker:document.getElementById('n-ticker').checked,summary:document.getElementById('n-summary').value.trim()};
+            const res=id?await sb.from('news').update(payload).eq('id',id).select('id').maybeSingle():await sb.from('news').insert([payload]).select('id').maybeSingle();
+            if(res.error)return showToast('News save failed: '+res.error.message); if(!res.data)return showToast('No news row was saved; check admin permission.');
+            resetNewsForm();await loadAllPublicData();renderAdminNews();showToast(id?'News changes saved.':'News published to Supabase!');
         }
 
         async function deleteNews(id) {
@@ -1925,7 +1937,7 @@
                         <p class="font-bold text-heritage-900 text-sm">${escapeHTML(a.title)}</p>
                         <p class="text-slate-500">${escapeHTML(a.date)} &bull; ${(a.photos || []).length} Photo(s)</p>
                     </div>
-                    <button onclick="deleteActivity('${a.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5"><button onclick="editActivity('${a.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">Edit</button><button onclick="deleteActivity('${a.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button></div>
                 </div>
             `).join('');
         }
@@ -2095,27 +2107,14 @@
                         <span class="font-bold text-gold-700">${escapeHTML(p.category)}</span>
                         <p class="font-bold text-heritage-950 text-sm">${escapeHTML(p.title)}</p>
                     </div>
-                    <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5"><button onclick="editProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">Edit</button><button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button></div>
                 </div>
             `).join('');
         }
 
-        async function saveProject(e) {
-            e.preventDefault();
-            const payload = {
-                title: document.getElementById('p-title').value.trim(),
-                category: document.getElementById('p-category').value,
-                impact_stat: document.getElementById('p-impact').value.trim(),
-                status: document.getElementById('p-status').value.trim(),
-                description: document.getElementById('p-desc').value.trim()
-            };
-            const { error } = await sb.from('projects').insert([payload]);
-            if (error) return showToast('Error: ' + error.message);
-            e.target.reset();
-            await loadAllPublicData();
-            renderAdminProjects();
-            showToast('Welfare project added!');
-        }
+        function editProject(id){const p=projectsList.find(x=>x.id===id);if(!p)return;document.getElementById('p-id').value=p.id;document.getElementById('p-title').value=p.title||'';document.getElementById('p-category').value=p.category||'Welfare';document.getElementById('p-impact').value=p.impact_stat||'';document.getElementById('p-status').value=p.status||'';document.getElementById('p-desc').value=p.description||'';document.getElementById('save-project-btn').textContent='Save Project Changes';document.getElementById('admin-tab-projects').querySelector('form').scrollIntoView({behavior:'smooth'});}
+        function resetProjectForm(){document.getElementById('admin-tab-projects').querySelector('form').reset();document.getElementById('p-id').value='';document.getElementById('save-project-btn').textContent='Add Project';}
+        async function saveProject(e){e.preventDefault();const id=document.getElementById('p-id').value;const payload={title:document.getElementById('p-title').value.trim(),category:document.getElementById('p-category').value,impact_stat:document.getElementById('p-impact').value.trim(),status:document.getElementById('p-status').value.trim(),description:document.getElementById('p-desc').value.trim()};const res=id?await sb.from('projects').update(payload).eq('id',id).select('id').maybeSingle():await sb.from('projects').insert([payload]).select('id').maybeSingle();if(res.error)return showToast('Project save failed: '+res.error.message);if(!res.data)return showToast('Project was not saved; check admin permission.');resetProjectForm();await loadAllPublicData();renderAdminProjects();showToast(id?'Project changes saved.':'Welfare project added!');}
 
         async function deleteProject(id) {
             if (!confirm('Delete this project permanently? This cannot be undone.')) return;
