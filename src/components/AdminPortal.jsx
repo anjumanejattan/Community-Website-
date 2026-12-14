@@ -461,6 +461,41 @@ export function AdminPortalModal() {
   };
 
 
+
+  const downloadBulkExcelTemplate = async () => {
+    try {
+      const XLSX = await import('xlsx');
+      const headers = [
+        'Full Name', 'Father Name', 'Sub-cast', 'CNIC', 'Phone',
+        'House No.', 'Street', 'Town/City', 'Native Village', 'Native Tehsil',
+        'Native District', 'Native Province', 'Reference 1 Name', 'Reference 1 Unit',
+        'Reference 2 Name', 'Reference 2 Unit', 'Karachi Unit',
+        'Existing Membership Number', 'Approval Date',
+      ];
+      const sheet = XLSX.utils.aoa_to_sheet([headers]);
+      sheet['!cols'] = headers.map((h) => ({ wch: Math.max(16, h.length + 3) }));
+      const instructions = XLSX.utils.aoa_to_sheet([
+        ['AFBJ BULK MEMBERSHIP IMPORT TEMPLATE'],
+        ['Enter one member per row on the "Membership Import" sheet. Keep the column headings unchanged.'],
+        ['Required fields', 'Full Name, Father Name, Sub-cast, CNIC (13 digits), Phone'],
+        ['Required for approved import', 'Karachi Unit (enter the exact unit name or unit code already saved in Admin > Karachi Units)'],
+        ['Optional fields', 'All address fields, Reference 1 Name/Unit, Reference 2 Name/Unit, Existing Membership Number, Approval Date'],
+        ['Membership number policy', 'Existing Membership Number is preserved exactly. Leave it blank to let the system assign the next AFBJ number for an approved member.'],
+        ['CNIC format', 'Enter 13 digits. Hyphens are accepted.'],
+        ['Approval Date', 'Optional. Use YYYY-MM-DD. If blank, the import date is used for approved members.'],
+        ['Important', 'Do not change or delete the column headings. Remove this instruction sheet only if desired; import reads the first sheet.'],
+      ]);
+      instructions['!cols'] = [{ wch: 34 }, { wch: 110 }];
+      instructions['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }];
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, sheet, 'Membership Import');
+      XLSX.utils.book_append_sheet(workbook, instructions, 'Instructions');
+      XLSX.writeFile(workbook, 'AFBJ-Bulk-Membership-Import-Template.xlsx');
+    } catch (err) {
+      showToast('Could not create Excel template: ' + (err.message || 'Unknown error'));
+    }
+  };
+
   const normalizeImportKey = (value) => String(value ?? '').trim().toLowerCase().replace(/[\\s_/-]+/g, '');
   const importAliases = {
     full_name: ['fullname','name'], father_name: ['fathername'], sub_cast: ['subcast','subcaste','cast'],
@@ -643,7 +678,10 @@ export function AdminPortalModal() {
                   Required: Full Name, Father Name, Sub-cast, CNIC (13 digits), Phone. For approved imports, Karachi Unit is also required.
                   Existing Membership Number is optional; existing values are preserved, and missing numbers are assigned by the database with the AFBJ prefix.
                 </div>
-                <a href="data:text/csv;charset=utf-8,Full%20Name%2CFather%20Name%2CSub-cast%2CCNIC%2CPhone%2CHouse%20No.%2CStreet%2CTown%2FCity%2CNative%20Village%2CNative%20Tehsil%2CNative%20District%2CNative%20Province%2CReference%201%20Name%2CReference%201%20Unit%2CReference%202%20Name%2CReference%202%20Unit%2CKarachi%20Unit%2CExisting%20Membership%20Number%2CApproval%20Date%0A" download="AFBJ-membership-import-template.csv">Download CSV template</a>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
+                  <button type="button" className="btn btn-primary btn-compact" onClick={downloadBulkExcelTemplate}>Download Excel Format (.xlsx)</button>
+                  <a href="data:text/csv;charset=utf-8,Full%20Name%2CFather%20Name%2CSub-cast%2CCNIC%2CPhone%2CHouse%20No.%2CStreet%2CTown%2FCity%2CNative%20Village%2CNative%20Tehsil%2CNative%20District%2CNative%20Province%2CReference%201%20Name%2CReference%201%20Unit%2CReference%202%20Name%2CReference%202%20Unit%2CKarachi%20Unit%2CExisting%20Membership%20Number%2CApproval%20Date%0A" download="AFBJ-membership-import-template.csv">Download CSV format</a>
+                </div>
                 {bulkRows.length > 0 && <div style={{ fontSize: '0.82rem' }}>Preview: <strong>{bulkRows.length}</strong> rows • <strong>{bulkErrors.length}</strong> rows need correction.</div>}
                 {bulkErrors.length > 0 && <div style={{ maxHeight: '150px', overflow: 'auto', color: '#a12b2b', fontSize: '0.78rem' }}>{bulkErrors.map((e) => <div key={e.row}>Row {e.row}: {e.issues.join('; ')}</div>)}</div>}
                 {bulkRows.length > 0 && <div style={{ overflowX: 'auto', maxHeight: '260px' }}><table style={{ width: '100%', fontSize: '0.75rem' }}><thead><tr>{['Row','Name','CNIC','Phone','Unit','Membership No.','Status'].map((h) => <th key={h} style={{ textAlign: 'left', padding: '0.35rem' }}>{h}</th>)}</tr></thead><tbody>{bulkRows.slice(0, 100).map((r) => <tr key={r._row}><td>{r._row}</td><td>{r.full_name}</td><td>{r._cnic}</td><td>{r.phone}</td><td>{r.assigned_unit || '—'}</td><td>{r.member_no || 'Auto AFBJ'}</td><td>{bulkStatus}</td></tr>)}</tbody></table>{bulkRows.length > 100 && <div>Showing first 100 rows.</div>}</div>}
