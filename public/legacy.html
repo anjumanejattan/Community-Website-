@@ -193,40 +193,22 @@
                     </div>
                 </div>
 
-                <!-- Live Stats Card -->
+                <!-- Latest News Preview -->
                 <div class="lg:col-span-4">
-                    <div class="bg-heritage-950/80 backdrop-blur-md border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
-                        <div class="flex items-center justify-between border-b border-emerald-800 pb-4">
+                    <div class="hero-news-panel rounded-3xl p-6 sm:p-7 shadow-xl border space-y-5">
+                        <div class="flex items-center justify-between gap-3 border-b pb-4">
                             <div>
-                                <p class="text-xs uppercase tracking-widest text-amber-400 font-bold">Karachi Network</p>
-                                <h2 class="font-serif text-xl font-bold text-white">Live Community Registry</h2>
+                                <p class="text-xs uppercase tracking-widest font-bold hero-eyebrow">From the Anjuman</p>
+                                <h2 class="font-serif text-2xl font-bold hero-heading">Latest News</h2>
                             </div>
-                            <span class="px-3 py-1 rounded-xl bg-emerald-900 text-emerald-300 text-xs font-bold border border-emerald-700">Verified</span>
+                            <span class="hero-news-mark">Updates</span>
                         </div>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="bg-heritage-900/70 rounded-2xl p-4 border border-emerald-800">
-                                <p id="stat-units-count" class="text-3xl font-extrabold text-amber-400">0</p>
-                                <p class="text-xs text-emerald-200 mt-1 font-medium">Karachi Units</p>
-                            </div>
-                            <div class="bg-heritage-900/70 rounded-2xl p-4 border border-emerald-800">
-                                <p id="stat-members-count" class="text-3xl font-extrabold text-white">0</p>
-                                <p class="text-xs text-emerald-200 mt-1 font-medium">Membership records protected</p>
-                            </div>
-                            <div class="bg-heritage-900/70 rounded-2xl p-4 border border-emerald-800">
-                                <p id="stat-projects-count" class="text-3xl font-extrabold text-emerald-300">0</p>
-                                <p class="text-xs text-emerald-200 mt-1 font-medium">Welfare Projects</p>
-                            </div>
-                            <div class="bg-heritage-900/70 rounded-2xl p-4 border border-emerald-800">
-                                <p class="text-3xl font-extrabold text-amber-300">3324</p>
-                                <p class="text-xs text-emerald-200 mt-1 font-medium">Regd. Charter</p>
-                            </div>
+                        <div id="hero-news-list" class="space-y-4">
+                            <p class="text-sm hero-muted">Latest announcements will appear here.</p>
                         </div>
-                        <p class="text-xs text-emerald-200/80 leading-relaxed">
-                            All memberships undergo two-reference unit verification by our Central Executive Committee before digital certificate issuance.
-                        </p>
+                        <button type="button" onclick="showSitePage('news')" class="hero-news-link text-sm font-bold">View all announcements →</button>
                     </div>
-                </div>
-            </div>
+                </div>            </div>
         </div>
     </section>
 
@@ -291,6 +273,28 @@
 
         <div id="public-leadership-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
             <!-- Populated from Supabase `leadership` -->
+        </div>
+    </section>
+
+    <!-- Community Registry Statistics -->
+    <section id="registry-stats" class="registry-section py-10 lg:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="registry-card rounded-3xl p-6 sm:p-8 border shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-6">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest font-bold registry-eyebrow">Karachi Network</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold registry-heading">Live Community Registry</h2>
+                    </div>
+                    <span class="registry-verified">Verified Registry</span>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="registry-stat"><p id="stat-units-count" class="text-3xl font-extrabold">0</p><p class="text-xs mt-1 font-semibold">Karachi Units</p></div>
+                    <div class="registry-stat"><p id="stat-members-count" class="text-3xl font-extrabold">0</p><p class="text-xs mt-1 font-semibold">Membership records protected</p></div>
+                    <div class="registry-stat"><p id="stat-projects-count" class="text-3xl font-extrabold">0</p><p class="text-xs mt-1 font-semibold">Welfare Projects</p></div>
+                    <div class="registry-stat"><p class="text-3xl font-extrabold">3324</p><p class="text-xs mt-1 font-semibold">Regd. Charter</p></div>
+                </div>
+                <p class="text-xs registry-muted leading-relaxed mt-5">All memberships undergo two-reference unit verification by our Central Executive Committee before digital certificate issuance.</p>
+            </div>
         </div>
     </section>
 
@@ -2289,5 +2293,58 @@ window.addEventListener('popstate',()=>showPage(pageFor(location.hash),false));
 });
 const oldNews=window.renderPublicNews;window.renderPublicNews=function(){oldNews();if(document.body.dataset.sitePage==='home')renderHomeNews();};
 })();
+</script><style id="professional-theme">
+:root{--brand:#315f55;--brand-dark:#254b43;--brand-soft:#e7f0eb;--accent:#b58b50;--paper:#faf9f6;--ink:#263b36;--muted:#687a73}
+body{background:var(--paper)!important;color:var(--ink)!important}
+body.bg-stone-50{background:var(--paper)!important}
+header.sticky{background:rgba(255,255,255,.97)!important;border-color:#e5e9e4!important;box-shadow:0 4px 18px rgba(38,59,54,.06)!important}
+#topbar-reg-no{color:#fff!important}
+.islamic-pattern{background-color:#eaf1ec!important;background-image:radial-gradient(rgba(181,139,80,.12) 1px,transparent 1px),radial-gradient(rgba(49,95,85,.055) 1px,#eaf1ec 1px)!important;color:var(--ink)!important}
+#hero-section h1{color:#244b42!important}
+#hero-section #hero-urdu-tagline{color:#9a733e!important}
+#hero-section #hero-subtitle{color:#536c63!important}
+#hero-section .bg-amber-500\/20{background:#f5ead8!important;border-color:#e2c99f!important;color:#765b32!important}
+#hero-section .bg-gradient-to-r{background:linear-gradient(135deg,#bd965c,#d4b47f)!important;color:#263b36!important}
+.hero-news-panel{background:rgba(255,255,255,.94);border-color:#dce6df;color:var(--ink)}
+.hero-eyebrow{color:#9a733e}.hero-heading{color:#294f46}.hero-muted{color:#687a73}
+.hero-news-mark{background:#edf3ee;color:#315f55;border:1px solid #d8e5dc;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800}
+.hero-news-item{border:1px solid #e6ece7;background:#fbfcfa;border-radius:16px;padding:13px 14px}
+.hero-news-date{color:#9a733e;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hero-news-title{color:#294f46;font-weight:750;font-size:14px;line-height:1.45;margin-top:4px}
+.hero-news-summary{color:#687a73;font-size:12px;line-height:1.55;margin-top:5px}
+.hero-news-link{color:#315f55}
+#about-mission .bg-white,#leadership .bg-white,#news-section .bg-white{box-shadow:0 8px 28px rgba(38,59,54,.055)!important;border-color:#e4eae5!important}
+#projects{background:#eef3ef!important;color:#263b36!important;border-top:1px solid #e1e9e2}
+#projects h2,#projects h3{color:#294f46!important}
+#projects p{color:#61766c!important}
+#projects .proj-filter-btn{background:#fff!important;color:#315f55!important;border:1px solid #dce6df}
+#projects .proj-filter-btn.bg-amber-500{background:#315f55!important;color:#fff!important}
+#projects .bg-white{background:#fff!important;color:#263b36!important}
+#projects .bg-white h3{color:#294f46!important}
+#projects .bg-white p{color:#687a73!important}
+#news-section{background:#f0f4f0!important;border-color:#e2e9e3!important}
+#membership-section .bg-gradient-to-r{background:linear-gradient(120deg,#315f55,#47796b)!important}
+#membership-section .text-emerald-100\/85{color:#e8f0eb!important}
+#nav-logo-frame{background:linear-gradient(135deg,#315f55,#668a78)!important;border-color:#b58b50!important}
+#nav-admin-btn{background:#315f55!important;color:#fff!important}
+#registry-stats{background:#f3f5f1}
+.registry-card{background:#fff;border-color:#e0e8e1}
+.registry-eyebrow{color:#a17c47}.registry-heading{color:#294f46}.registry-verified{background:#edf5ef;color:#376b52;border:1px solid #d5e6d8;border-radius:999px;padding:7px 13px;font-size:11px;font-weight:800}
+.registry-stat{background:#f7f9f6;border:1px solid #e6ece6;border-radius:18px;padding:16px;color:#315f55}
+.registry-stat p:last-child{color:#687a73}.registry-muted{color:#687a73}
+#leadership .text-heritage-950,#about-mission .text-heritage-950{color:#294f46!important}
+#leadership .bg-heritage-900{background:#315f55!important}
+#leadership .text-gold-700,#about-mission .text-gold-700{color:#9a733e!important}
+#leadership .bg-gold-100,#about-mission .bg-gold-100{background:#f5eddf!important}
+#topbar-status{background:#315f55!important}
+@media(max-width:640px){#hero-section .py-16{padding-top:2.8rem;padding-bottom:2.8rem}.hero-news-panel{padding:1.15rem}}
+</style>
+<script>
+function renderHeroNews(){
+ const box=document.getElementById('hero-news-list');if(!box)return;
+ const items=(newsList||[]).slice(0,2);
+ box.innerHTML=items.length?items.map(n=>'<article class="hero-news-item"><p class="hero-news-date">'+escapeHTML(n.date||'Latest update')+'</p><h3 class="hero-news-title">'+escapeHTML(n.title||'')+'</h3>'+(n.summary?'<p class="hero-news-summary">'+escapeHTML(n.summary)+'</p>':'')+'</article>').join(''):'<p class="text-sm hero-muted">No announcements have been published yet.</p>';
+}
+document.addEventListener('DOMContentLoaded',()=>{renderHeroNews();const old=window.loadAllPublicData;if(old&&!window.__heroNewsWrapped){window.__heroNewsWrapped=true;window.loadAllPublicData=async function(){await old();renderHeroNews();};}});
 </script></body>
 </html>
